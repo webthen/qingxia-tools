@@ -10,7 +10,7 @@ const CATEGORIES = [
   { id: 'social', name: '文案', icon: '💬', color: '#FFEDD5', desc: '长文案空行排版、字数行数统计、标准配图尺寸裁剪' },
   { id: 'text', name: '文本', icon: '📝', color: '#DCFCE7', desc: '手机号身份证脱敏、字数统计、清理提取、文本对比' },
   { id: 'pdf', name: 'PDF', icon: '📄', color: '#FFE4E6', desc: '多图合成 PDF、长文本排版转多页 A4 PDF' },
-  { id: 'security', name: '安全', icon: '🔐', color: '#E0E7FF', desc: '强密码与 PIN 生成器、私密文本口令加密解密' }
+  { id: 'security', name: '安全', icon: '🔐', color: '#E0E7FF', desc: '随机强密码、口令短语、数字 PIN 与强度自测' }
 ];
 
 const TOOLS = [
@@ -165,12 +165,12 @@ const TOOLS = [
     id: 'text-redactor',
     category: 'text',
     name: '隐私信息一键脱敏',
-    shortDesc: '自动识别并打码手机号、身份证、邮箱、银行卡号',
+    shortDesc: '自动识别并掩码隐藏手机号、身份证、邮箱、银行卡号',
     icon: '🕶️',
     hot: true,
     route: '/pkg-text/pages/text-cleaner/text-cleaner',
     params: { tab: 'redact' },
-    keywords: '脱敏 打码 隐私 手机号 身份证 邮箱 银行卡'
+    keywords: '脱敏 掩码 隐藏 隐私 手机号 身份证 邮箱 银行卡'
   },
   {
     id: 'word-counter',
@@ -234,15 +234,6 @@ const TOOLS = [
     icon: '🔑',
     route: '/pkg-utility/pages/sec-password/sec-password',
     keywords: '密码 生成器 强度 口令 pin 随机密码'
-  },
-  {
-    id: 'encrypt-text',
-    category: 'security',
-    name: '本地笔记口令锁 (加解密)',
-    shortDesc: '用自定义口令在本地保护个人文本备忘，不上传服务器',
-    icon: '🔒',
-    route: '/pkg-utility/pages/sec-hash/sec-hash',
-    keywords: '加密 解密 密文 隐私 文本 口令 备忘'
   }
 ];
 
@@ -289,19 +280,11 @@ function detectClipboardIntent(raw) {
       preview: text
     };
   }
-  if (text.startsWith('QX2:') || text.startsWith('QX1:')) {
-    return {
-      toolId: 'encrypt-text',
-      label: '检测到轻匣加密文本',
-      actionText: '去解密',
-      preview: text.slice(0, 42) + '...'
-    };
-  }
   if (/1[3-9]\d{9}|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|\d{17}[\dXx]/.test(text)) {
     return {
       toolId: 'text-redactor',
       label: '检测到含手机号 / 身份证 / 邮箱',
-      actionText: '一键脱敏打码',
+      actionText: '一键脱敏隐藏',
       preview: text.slice(0, 44) + (text.length > 44 ? '...' : '')
     };
   }

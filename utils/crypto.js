@@ -1,5 +1,5 @@
 /**
- * 纯 JS 本地加密与哈希引擎 (零外部依赖，兼容微信小程序 JSCore 与 Node.js)
+ * 纯 JS 本地摘要哈希与随机密钥生成引擎 (零外部依赖，兼容微信小程序 JSCore 与 Node.js)
  * 支持: UTF-8 <-> Bytes, Base64, Base32, CRC32, MD5, SHA-1, SHA-256, SHA-512, HMAC, TOTP, UUID v4/v7
  */
 
@@ -485,7 +485,7 @@ function generateTotp(secretBase32, nowMs, periodSec, digits) {
   return { code, remaining, period: step };
 }
 
-// 本地 CSPRNG 与加强版口令流加密
+// 本地 CSPRNG 与随机密钥生成
 let _entropyState = sha256Bytes(utf8ToBytes(`init:${Date.now()}:${Math.random()}:${Math.random()}`));
 let _entropyCounter = 0;
 
@@ -554,131 +554,6 @@ function randomInt(max) {
   }
 }
 
-function stretchPasswordKey(password, salt, rounds) {
-  const pwBytes = utf8ToBytes(password);
-  const init = new Uint8Array(pwBytes.length + salt.length);
-  init.set(pwBytes, 0);
-  init.set(salt, pwBytes.length);
-  let h = sha256Bytes(init);
-  const iter = rounds || 1;
-  for (let i = 1; i < iter; i++) {
-    const buf = new Uint8Array(h.length + salt.length + 4);
-    buf.set(h, 0);
-    buf.set(salt, h.length);
-    buf[buf.length - 4] = (i >>> 24) & 0xff;
-    buf[buf.length - 3] = (i >>> 16) & 0xff;
-    buf[buf.length - 2] = (i >>> 8) & 0xff;
-    buf[buf.length - 1] = i & 0xff;
-    h = sha256Bytes(buf);
-  }
-  return h;
-}
-
-function deriveKeystreamFromKey(keyBytes, salt, length) {
-  const out = new Uint8Array(length);
-  let offset = 0;
-  let block = 0;
-  while (offset < length) {
-    const seed = new Uint8Array(keyBytes.length + salt.length + 4);
-    seed.set(keyBytes, 0);
-    seed.set(salt, keyBytes.length);
-    seed[seed.length - 4] = (block >>> 24) & 0xff;
-    seed[seed.length - 3] = (block >>> 16) & 0xff;
-    seed[seed.length - 2] = (block >>> 8) & 0xff;
-    seed[seed.length - 1] = block & 0xff;
-    const h = sha256Bytes(seed);
-    const take = Math.min(h.length, length - offset);
-    out.set(h.subarray(0, take), offset);
-    offset += take;
-    block++;
-  }
-  return out;
-}
-
-function constantTimeEqual(a, b) {
-  if (a.length !== b.length) return false;
-  let diff = 0;
-  for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
-  return diff === 0;
-}
-
-function encryptTextLocal(plaintext, password) {
-  if (!password) throw new Error('请输入加密口令');
-  const plain = utf8ToBytes(plaintext);
-  const salt = randomBytes(16);
-  const master = stretchPasswordKey(password, salt, 2000);
-  const encKey = hmacBytes(sha256Bytes, 64, master, utf8ToBytes('QX2-ENC'));
-  const macKey = hmacBytes(sha256Bytes, 64, master, utf8ToBytes('QX2-MAC'));
-
-  const ks = deriveKeystreamFromKey(encKey, salt, plain.length);
-  const cipher = new Uint8Array(plain.length);
-  for (let i = 0; i < plain.length; i++) cipher[i] = plain[i] ^ ks[i];
-
-  const macInput = new Uint8Array(salt.length + cipher.length);
-  macInput.set(salt, 0);
-  macInput.set(cipher, salt.length);
-  const tag = hmacBytes(sha256Bytes, 64, macKey, macInput).subarray(0, 16);
-
-  const packet = new Uint8Array(16 + 16 + cipher.length);
-  packet.set(salt, 0);
-  packet.set(tag, 16);
-  packet.set(cipher, 32);
-  return 'QX2:' + bytesToBase64(packet);
-}
-
-function decryptTextLocal(token, password) {
-  if (!password) throw new Error('请输入解密口令');
-  const raw = String(token).trim();
-  const isV2 = raw.startsWith('QX2:');
-  const isV1 = raw.startsWith('QX1:');
-  if (!isV2 && !isV1) throw new Error('密文格式无效（需以 QX2: 或 QX1: 开头）');
-
-  const b64Part = raw.slice(4).trim();
-  if (!b64Part || !/^[A-Za-z0-9+/\-_=\s]+$/.test(b64Part)) {
-    throw new Error('密文编码包含非法字符');
-  }
-  const packet = base64ToBytes(b64Part);
-
-  if (isV2) {
-    if (packet.length < 32) throw new Error('密文长度损坏');
-    const salt = packet.subarray(0, 16);
-    const tag = packet.subarray(16, 32);
-    const cipher = packet.subarray(32);
-
-    const master = stretchPasswordKey(password, salt, 2000);
-    const encKey = hmacBytes(sha256Bytes, 64, master, utf8ToBytes('QX2-ENC'));
-    const macKey = hmacBytes(sha256Bytes, 64, master, utf8ToBytes('QX2-MAC'));
-
-    const macInput = new Uint8Array(salt.length + cipher.length);
-    macInput.set(salt, 0);
-    macInput.set(cipher, salt.length);
-    const expected = hmacBytes(sha256Bytes, 64, macKey, macInput).subarray(0, 16);
-    if (!constantTimeEqual(tag, expected)) throw new Error('口令错误或密文已被篡改');
-
-    const ks = deriveKeystreamFromKey(encKey, salt, cipher.length);
-    const plain = new Uint8Array(cipher.length);
-    for (let i = 0; i < cipher.length; i++) plain[i] = cipher[i] ^ ks[i];
-    return bytesToUtf8(plain);
-  }
-
-  // 兼容旧版 QX1: 解密
-  if (packet.length < 16) throw new Error('密文长度损坏');
-  const salt = packet.subarray(0, 8);
-  const tag = packet.subarray(8, 16);
-  const cipher = packet.subarray(16);
-
-  const macInput = new Uint8Array(salt.length + cipher.length);
-  macInput.set(salt, 0);
-  macInput.set(cipher, salt.length);
-  const expected = hmacBytes(sha256Bytes, 64, utf8ToBytes(password), macInput).subarray(0, 8);
-  if (!constantTimeEqual(tag, expected)) throw new Error('口令错误或密文已被篡改');
-
-  const ks = deriveKeystreamFromKey(utf8ToBytes(password), salt, cipher.length);
-  const plain = new Uint8Array(cipher.length);
-  for (let i = 0; i < cipher.length; i++) plain[i] = cipher[i] ^ ks[i];
-  return bytesToUtf8(plain);
-}
-
 function uuidV4() {
   const b = randomBytes(16);
   b[6] = (b[6] & 0x0f) | 0x40;
@@ -739,8 +614,6 @@ module.exports = {
   hmacSha256,
   base32Decode,
   generateTotp,
-  encryptTextLocal,
-  decryptTextLocal,
   randomBytes,
   randomInt,
   uuidV4,

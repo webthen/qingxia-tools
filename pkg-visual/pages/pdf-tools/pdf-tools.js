@@ -15,7 +15,7 @@ Page({
     pdfSizeText: '',
     // text to pdf
     docTitle: '轻匣文档笔记',
-    docText: '在这里粘贴或输入长文本，支持自动换行分页，一键生成标准多页 PDF 文档或高清长图。\n\n• 全本地处理，内容不上传服务器\n• 生成后可直接预览或通过右上角菜单转发保存',
+    docText: '在这里粘贴或输入长文本，支持自动换行分页，纯本地生成标准多页 A4 PDF 或预览图。\n\n• 纯设备端离线排版，无网络传输或云端存储\n• 生成后可直接在手机本地预览或保存首图至相册',
     docTheme: 'paper',
     docPdfPath: '',
     docPreviewImg: ''
@@ -143,19 +143,6 @@ Page({
       showMenu: true,
       fail: () => wx.showToast({ title: '打开预览失败', icon: 'none' })
     });
-  },
-
-  shareGeneratedPdf() {
-    if (!this.data.pdfPath) return;
-    if (wx.shareFileMessage) {
-      wx.shareFileMessage({
-        filePath: this.data.pdfPath,
-        fileName: '轻匣合成文档.pdf',
-        fail: () => this.openGeneratedPdf()
-      });
-    } else {
-      this.openGeneratedPdf();
-    }
   },
 
   // --- 文本转 PDF ---

@@ -1,4 +1,5 @@
 <view class="page-wrap">
+  <view class="qx-notice">纯手机本地离线裁剪滤镜，仅保存至本机相册，无网络传输与公开展示；严禁处理违法违规内容。</view>
   <view class="qx-card">
     <view class="row-between mb-12">
       <button class="qx-btn qx-btn-primary qx-btn-sm" bindtap="chooseImage">{{srcPath ? '换图' : '选择图片'}}</button>
@@ -39,7 +40,7 @@
     </view>
     <slider min="0" max="100" value="{{radiusPct}}" activeColor="#0d9488" bindchange="onRadiusChange" />
 
-    <text class="qx-label mt-16">防盗斜向水印</text>
+    <text class="qx-label mt-16">防盗斜向水印（仅用于个人本地标注）</text>
     <view class="row gap-12">
       <input class="qx-input flex-1" placeholder="输入水印文字，如：仅限证件审核使用" value="{{watermarkText}}" bindinput="onWatermarkInput" />
       <button class="qx-btn qx-btn-mint qx-btn-sm" bindtap="applyWatermark">应用</button>

@@ -1,4 +1,5 @@
 <view class="page-wrap">
+  <view class="qx-notice">纯设备端本地离线生成，仅用于个人本机查看与导出，无云端留存与传播；严禁处理违法违规内容。</view>
   <view class="qx-tabs">
     <view class="qx-tab {{tab === 'img2pdf' ? 'qx-tab-active' : ''}}" bindtap="setTab" data-val="img2pdf">多图合成 PDF</view>
     <view class="qx-tab {{tab === 'txt2doc' ? 'qx-tab-active' : ''}}" bindtap="setTab" data-val="txt2doc">文本转多页 PDF</view>
@@ -37,8 +38,7 @@
         <text class="qx-tag">{{pdfSizeText}}</text>
       </view>
       <view class="row gap-16">
-        <button class="qx-btn qx-btn-primary flex-1" bindtap="openGeneratedPdf">预览 / 存文件</button>
-        <button class="qx-btn flex-1" bindtap="shareGeneratedPdf">发给微信好友</button>
+        <button class="qx-btn qx-btn-primary flex-1" bindtap="openGeneratedPdf">本地预览 / 导出 PDF</button>
       </view>
     </view>
   </view>
@@ -60,7 +60,7 @@
     <view class="qx-card" wx:if="{{docPdfPath}}">
       <image wx:if="{{docPreviewImg}}" src="{{docPreviewImg}}" mode="widthFix" class="doc-preview mb-16" />
       <view class="row gap-16">
-        <button class="qx-btn qx-btn-primary flex-1" bindtap="openDocPdf">打开 / 转发 PDF</button>
+        <button class="qx-btn qx-btn-primary flex-1" bindtap="openDocPdf">本地预览 / 导出 PDF</button>
         <button class="qx-btn flex-1" bindtap="saveDocFirstImg">存首图到相册</button>
       </view>
     </view>

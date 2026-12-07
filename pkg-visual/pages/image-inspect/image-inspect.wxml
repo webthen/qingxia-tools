@@ -1,4 +1,5 @@
 <view class="page-wrap">
+  <view class="qx-notice">纯手机本地离线重绘去定位与取色，仅保存至本机相册，无网络传输与云端留存；严禁处理违法违规图片。</view>
   <view class="qx-card">
     <button class="qx-btn qx-btn-primary qx-btn-block" bindtap="chooseImage">
       {{srcPath ? '换一张图片' : '选择图片（去定位隐私 / 吸管取色）'}}

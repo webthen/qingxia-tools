@@ -52,7 +52,7 @@
   <view wx:if="{{tab === 'redact'}}" class="qx-card">
     <view class="qx-section-title">
       <text>自动脱敏结果</text>
-      <text class="qx-tag" style="background:#ccfbf1;color:#0f766e;">已打码 {{redactCount}} 处</text>
+      <text class="qx-tag" style="background:#ccfbf1;color:#0f766e;">已掩码隐藏 {{redactCount}} 处</text>
     </view>
     <text class="qx-label">自动遮蔽：手机号 / 身份证 / 邮箱 / 银行卡 / IP地址</text>
     <textarea class="qx-textarea" value="{{redactOut}}" bindinput="onRedactOutInput" maxlength="-1" />

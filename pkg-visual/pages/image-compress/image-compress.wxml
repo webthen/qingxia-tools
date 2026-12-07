@@ -1,11 +1,12 @@
 <view class="page-wrap">
+  <view class="qx-notice">纯手机本地离线压缩，仅保存至本机相册，无网络传输与公开展示；严禁处理违法违规图片。</view>
   <view class="qx-card">
     <view class="qx-section-title">
-      <text>1. 选择图片</text>
+      <text>1. 选择本地图片</text>
       <text class="qx-tag" wx:if="{{origSizeText}}">{{origWidth}}×{{origHeight}} · {{origSizeText}}</text>
     </view>
     <button class="qx-btn qx-btn-primary qx-btn-block" bindtap="chooseImage">
-      {{srcPath ? '重新选择图片' : '从相册 / 拍照选图'}}
+      {{srcPath ? '重新选择本地图片' : '从手机相册 / 拍照选图'}}
     </button>
     <image wx:if="{{srcPath}}" src="{{srcPath}}" mode="aspectFit" class="preview-img mt-16" />
   </view>

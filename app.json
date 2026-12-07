@@ -35,8 +35,7 @@
         "pages/util-datetime/util-datetime",
         "pages/biz-calc/biz-calc",
         "pages/biz-invoice/biz-invoice",
-        "pages/sec-password/sec-password",
-        "pages/sec-hash/sec-hash"
+        "pages/sec-password/sec-password"
       ]
     }
   ],
