@@ -51,7 +51,7 @@
   <view class="qx-card mt-24 about-card">
     <view class="qx-section-title" style="margin-bottom:8rpx;">
       <text>关于轻匣工具箱</text>
-      <text class="qx-tag">v2.0.3</text>
+      <text class="qx-tag">v2.0.4</text>
     </view>
     <view class="text-muted mb-16">全部工具均在手机本地离线运行，不收集个人账号信息，也不会将您的文本或数据传输出本机。</view>
     <button class="qx-btn qx-btn-ghost qx-btn-sm qx-btn-block" bindtap="openPrivacy">查看《用户隐私保护指引》</button>

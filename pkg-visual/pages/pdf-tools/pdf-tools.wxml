@@ -1,24 +1,68 @@
 <view class="page-wrap">
-  <view class="qx-notice">纯设备端本地离线排版生成 PDF，仅用于个人本机查看与导出，无云端留存与传播；严禁处理违法违规内容。</view>
-
-  <view class="qx-card">
-    <text class="qx-label">文档标题</text>
-    <input class="qx-input mb-16" value="{{docTitle}}" bindinput="onTitleInput" placeholder="输入标题（可选）" />
-    <text class="qx-label">正文内容（自动换行分页，最多 20 页）</text>
-    <textarea class="qx-textarea mb-16" value="{{docText}}" bindinput="onTextInput" maxlength="-1" />
-    <text class="qx-label">纸张底色</text>
-    <view class="qx-tabs">
-      <view class="qx-tab {{docTheme === 'paper' ? 'qx-tab-active' : ''}}" bindtap="setDocTheme" data-val="paper">暖米护眼纸</view>
-      <view class="qx-tab {{docTheme === 'white' ? 'qx-tab-active' : ''}}" bindtap="setDocTheme" data-val="white">纯白打印纸</view>
-    </view>
-    <button class="qx-btn qx-btn-mint qx-btn-block" bindtap="renderTextToPdf">生成多页 A4 PDF</button>
+  <view class="qx-notice">纯设备端本地离线生成，仅用于个人本机查看与导出，无云端留存与传播；严禁处理违法违规内容。</view>
+  <view class="qx-tabs">
+    <view class="qx-tab {{tab === 'img2pdf' ? 'qx-tab-active' : ''}}" bindtap="setTab" data-val="img2pdf">多图合成 PDF</view>
+    <view class="qx-tab {{tab === 'txt2doc' ? 'qx-tab-active' : ''}}" bindtap="setTab" data-val="txt2doc">文本转多页 PDF</view>
   </view>
 
-  <view class="qx-card" wx:if="{{docPdfPath}}">
-    <image wx:if="{{docPreviewImg}}" src="{{docPreviewImg}}" mode="widthFix" class="doc-preview mb-16" />
-    <view class="row gap-16">
-      <button class="qx-btn qx-btn-primary flex-1" bindtap="openDocPdf">本地预览 / 导出 PDF</button>
-      <button class="qx-btn flex-1" bindtap="saveDocFirstImg">存首图到相册</button>
+  <!-- 1. 多图合成 PDF -->
+  <view wx:if="{{tab === 'img2pdf'}}">
+    <view class="qx-card">
+      <view class="row-between mb-12">
+        <text class="qx-section-title" style="margin:0;">图片列表 ({{images.length}})</text>
+        <button class="qx-btn qx-btn-primary qx-btn-sm" bindtap="addImages">+ 选图片</button>
+      </view>
+      <view wx:if="{{images.length === 0}}" class="drop-tip" bindtap="addImages">点击添加相册或拍照图片（纯本地合成 PDF）</view>
+      <view wx:for="{{images}}" wx:key="path" class="pdf-img-row">
+        <image src="{{item.path}}" mode="aspectFill" class="pdf-thumb" />
+        <text class="flex-1 qx-code">第 {{index + 1}} 页</text>
+        <view class="row gap-12">
+          <view class="qx-btn qx-btn-ghost qx-btn-sm" bindtap="moveUp" data-idx="{{index}}">上移</view>
+          <view class="qx-btn qx-btn-danger qx-btn-sm" bindtap="removeImg" data-idx="{{index}}">移除</view>
+        </view>
+      </view>
+
+      <view wx:if="{{images.length > 0}}" class="mt-16">
+        <text class="qx-label">页面尺寸模式</text>
+        <view class="qx-tabs">
+          <view class="qx-tab {{pageMode === 'a4' ? 'qx-tab-active' : ''}}" bindtap="setPageMode" data-val="a4">标准 A4 留白</view>
+          <view class="qx-tab {{pageMode === 'fit' ? 'qx-tab-active' : ''}}" bindtap="setPageMode" data-val="fit">自适应原图尺寸</view>
+        </view>
+        <button class="qx-btn qx-btn-mint qx-btn-block" bindtap="generatePdfFromImages">生成 PDF 文件</button>
+      </view>
+    </view>
+
+    <view class="qx-card" wx:if="{{pdfPath}}">
+      <view class="qx-section-title">
+        <text>✅ PDF 生成成功</text>
+        <text class="qx-tag">{{pdfSizeText}}</text>
+      </view>
+      <view class="row gap-16">
+        <button class="qx-btn qx-btn-primary flex-1" bindtap="openGeneratedPdf">本地预览 / 导出 PDF</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 2. 文本转 PDF -->
+  <view wx:if="{{tab === 'txt2doc'}}">
+    <view class="qx-card">
+      <text class="qx-label">文档标题</text>
+      <input class="qx-input mb-16" value="{{docTitle}}" bindinput="onTitleInput" placeholder="输入标题（可选）" />
+      <text class="qx-label">正文内容（自动换行分页，最多 20 页）</text>
+      <textarea class="qx-textarea mb-16" value="{{docText}}" bindinput="onTextInput" maxlength="-1" />
+      <text class="qx-label">纸张底色</text>
+      <view class="qx-tabs">
+        <view class="qx-tab {{docTheme === 'paper' ? 'qx-tab-active' : ''}}" bindtap="setDocTheme" data-val="paper">暖米护眼纸</view>
+        <view class="qx-tab {{docTheme === 'white' ? 'qx-tab-active' : ''}}" bindtap="setDocTheme" data-val="white">纯白打印纸</view>
+      </view>
+      <button class="qx-btn qx-btn-mint qx-btn-block" bindtap="renderTextToPdf">生成多页 A4 PDF</button>
+    </view>
+    <view class="qx-card" wx:if="{{docPdfPath}}">
+      <image wx:if="{{docPreviewImg}}" src="{{docPreviewImg}}" mode="widthFix" class="doc-preview mb-16" />
+      <view class="row gap-16">
+        <button class="qx-btn qx-btn-primary flex-1" bindtap="openDocPdf">本地预览 / 导出 PDF</button>
+        <button class="qx-btn flex-1" bindtap="saveDocFirstImg">存首图到相册</button>
+      </view>
     </view>
   </view>
 

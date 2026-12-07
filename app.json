@@ -9,6 +9,7 @@
       "root": "pkg-visual",
       "name": "visual",
       "pages": [
+        "pages/image-stitch/image-stitch",
         "pages/pdf-tools/pdf-tools",
         "pages/social-tools/social-tools"
       ]

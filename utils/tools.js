@@ -4,16 +4,29 @@
  */
 
 const CATEGORIES = [
+  { id: 'images', name: '拼图', icon: '🧩', color: '#FEF3C7', desc: '聊天截图纵向长图、横向拼接或九宫格网格拼图' },
   { id: 'utilities', name: '实用', icon: '🧰', color: '#E0F2FE', desc: '二维码生成扫码、单位换算、日期倒数、番茄钟抽签' },
   { id: 'business', name: '商务', icon: '💼', color: '#CCFBF1', desc: '人民币大写、房贷月供、利润复利、电子收据报价单' },
   { id: 'social', name: '文案', icon: '💬', color: '#FFEDD5', desc: '长文案空行排版、#话题整理、实时字数与行数检查' },
   { id: 'text', name: '文本', icon: '📝', color: '#DCFCE7', desc: '手机号身份证脱敏、字数统计、清理提取、文本对比' },
-  { id: 'pdf', name: 'PDF', icon: '📄', color: '#FFE4E6', desc: '长文本自动排版转多页 A4 PDF 文档' },
+  { id: 'pdf', name: 'PDF', icon: '📄', color: '#FFE4E6', desc: '多图合成 PDF、长文本排版转多页 A4 PDF' },
   { id: 'security', name: '安全', icon: '🔐', color: '#E0E7FF', desc: '随机强密码、口令短语、数字 PIN 与强度自测' }
 ];
 
 const TOOLS = [
-  // 1. 实用
+  // 1. 拼图
+  {
+    id: 'image-stitch',
+    category: 'images',
+    name: '长图拼接与九宫格',
+    shortDesc: '聊天截图纵向长图、横向拼接或九宫格拼图',
+    icon: '🧩',
+    hot: true,
+    route: '/pkg-visual/pages/image-stitch/image-stitch',
+    keywords: '拼接 长图 拼图 九宫格 聊天截图 横向 纵向'
+  },
+
+  // 2. 实用
   {
     id: 'qr-generator',
     category: 'utilities',
@@ -72,7 +85,6 @@ const TOOLS = [
     name: '房贷与月供计算器',
     shortDesc: '等额本息 / 等额本金月供、总利息一键对比',
     icon: '🏠',
-    hot: true,
     route: '/pkg-utility/pages/biz-calc/biz-calc',
     params: { tab: 'mortgage' },
     keywords: '房贷 贷款 月供 等额本息 等额本金 利息'
@@ -151,15 +163,26 @@ const TOOLS = [
     keywords: '对比 差异 文本比较 合同 diff'
   },
 
-  // 5. PDF
+  // 6. PDF
+  {
+    id: 'images-to-pdf',
+    category: 'pdf',
+    name: '多图合成 PDF',
+    shortDesc: '多图排序，纯本地一键合成为标准 PDF 文件',
+    icon: '📑',
+    hot: true,
+    route: '/pkg-visual/pages/pdf-tools/pdf-tools',
+    params: { tab: 'img2pdf' },
+    keywords: '图片转pdf 合成 扫描件 发票 作业 合同 pdf'
+  },
   {
     id: 'text-to-pdf',
     category: 'pdf',
     name: '文本转多页 PDF',
     shortDesc: '输入或粘贴长文，自动分页排版生成 A4 PDF',
     icon: '📃',
-    hot: true,
     route: '/pkg-visual/pages/pdf-tools/pdf-tools',
+    params: { tab: 'txt2doc' },
     keywords: '文本转pdf 长文 排版 文档 pdf'
   },
 

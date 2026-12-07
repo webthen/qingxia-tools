@@ -3,12 +3,12 @@ const { getToolById } = require('./utils/tools');
 const FAVORITES_KEY = 'qingxia_favorites_v1';
 const RECENTS_KEY = 'qingxia_recents_v1';
 const DEFAULT_FAVORITES = [
+  'image-stitch',
+  'images-to-pdf',
   'qr-generator',
   'text-redactor',
   'amount-in-words',
-  'mortgage-calculator',
-  'text-to-pdf',
-  'unit-converter'
+  'mortgage-calculator'
 ];
 
 App({
