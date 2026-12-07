@@ -16,6 +16,7 @@ Page({
   },
 
   onShow() {
+    app.syncShellTheme('轻匣工具箱');
     this.refreshLists();
   },
 

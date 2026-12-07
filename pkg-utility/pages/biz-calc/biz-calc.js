@@ -4,6 +4,11 @@ const { copyText } = require('../../../utils/common');
 const app = getApp();
 
 Page({
+  onShow() {
+    const a = getApp();
+    if (a && a.applyPageNav) a.applyPageNav("房贷 · 利润 · 复利 · 大写金额");
+  },
+
   data: {
     tab: 'mortgage',
     // mortgage

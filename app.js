@@ -98,5 +98,35 @@ App({
     const val = this.globalData.pendingInput || '';
     this.globalData.pendingInput = '';
     return val;
+  },
+
+  applyPageNav(navTitle) {
+    try {
+      if (navTitle) {
+        wx.setNavigationBarTitle({ title: navTitle, fail() {} });
+      }
+      wx.setNavigationBarColor({
+        frontColor: '#000000',
+        backgroundColor: '#f3f6fa',
+        fail() {}
+      });
+    } catch (e) {}
+  },
+
+  syncShellTheme(navTitle) {
+    this.applyPageNav(navTitle);
+    try {
+      wx.setTabBarStyle({
+        color: '#94a3b8',
+        selectedColor: '#0d9488',
+        backgroundColor: '#ffffff',
+        borderStyle: 'white',
+        fail() {}
+      });
+      const tabs = ['首页', '工具库', '我的常用'];
+      tabs.forEach((text, index) => {
+        wx.setTabBarItem({ index, text, fail() {} });
+      });
+    } catch (e) {}
   }
 });

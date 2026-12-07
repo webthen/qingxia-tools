@@ -38,6 +38,8 @@ Page({
   },
 
   onShow() {
+    const app = getApp();
+    if (app && app.applyPageNav) app.applyPageNav('日期计算 · 时区 · 番茄钟');
     if (this.data.running && this._endTimeMs) {
       this.syncFocusTick();
     }

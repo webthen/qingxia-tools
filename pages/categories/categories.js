@@ -20,6 +20,7 @@ Page({
   },
 
   onShow() {
+    app.syncShellTheme('工具库');
     if (app.globalData.selectedCategory) {
       const catId = app.globalData.selectedCategory;
       app.globalData.selectedCategory = '';

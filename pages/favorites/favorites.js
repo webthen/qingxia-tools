@@ -9,6 +9,7 @@ Page({
   },
 
   onShow() {
+    app.syncShellTheme('我的常用');
     this.refresh();
   },
 

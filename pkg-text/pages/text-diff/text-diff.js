@@ -1,6 +1,11 @@
 const { diffLines } = require('../../../utils/text-algo');
 
 Page({
+  onShow() {
+    const a = getApp();
+    if (a && a.applyPageNav) a.applyPageNav("两段文本差异对比");
+  },
+
   data: {
     oldText: '第一行：保持不变\n第二行：旧版本价格 ¥199\n第三行：将被删除的内容\n第四行：结尾',
     newText: '第一行：保持不变\n第二行：新版本价格 ¥149\n第四行：结尾\n第五行：新增优惠说明',

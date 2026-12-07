@@ -1,6 +1,11 @@
 const { copyText, pasteText } = require('../../../utils/common');
 
 Page({
+  onShow() {
+    const a = getApp();
+    if (a && a.applyPageNav) a.applyPageNav("长文案排版与字数检查");
+  },
+
   data: {
     caption: '今天分享一个超顺手的离线工具箱！\n\n不用上传文件，全部在本地完成。\n\n#效率神器 #小程序 #生产力工具',
     stats: { len: 0, lines: 0, hashtags: 0, wechatStatus: '' }

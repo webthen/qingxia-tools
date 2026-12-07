@@ -7,6 +7,11 @@ const { copyText, pasteText } = require('../../../utils/common');
 const app = getApp();
 
 Page({
+  onShow() {
+    const a = getApp();
+    if (a && a.applyPageNav) a.applyPageNav("私密文本口令加密解密");
+  },
+
   data: {
     cipherText: '这是一段私密备忘录，仅凭口令在本地加密解密。',
     cipherPassword: 'my-secret-pass',

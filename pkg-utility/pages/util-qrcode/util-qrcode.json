@@ -1,3 +1,4 @@
 {
-  "navigationBarTitleText": "二维码生成 & 扫码识别"
+  "navigationBarTitleText": "二维码生成 & 扫码识别",
+  "disableScroll": false
 }

@@ -8,6 +8,11 @@ const WORDS = [
 ];
 
 Page({
+  onShow() {
+    const a = getApp();
+    if (a && a.applyPageNav) a.applyPageNav("强密码与密钥生成器");
+  },
+
   data: {
     mode: 'password', // password | passphrase | pin | key
     length: 16,

@@ -40,12 +40,14 @@
       ]
     }
   ],
+  "darkmode": false,
   "window": {
     "backgroundTextStyle": "dark",
     "navigationBarBackgroundColor": "#f3f6fa",
     "navigationBarTitleText": "轻匣工具箱",
     "navigationBarTextStyle": "black",
-    "backgroundColor": "#f3f6fa"
+    "backgroundColor": "#f3f6fa",
+    "disableScroll": false
   },
   "tabBar": {
     "color": "#94a3b8",

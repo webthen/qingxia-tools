@@ -12,6 +12,11 @@ const TABS = [
 ];
 
 Page({
+  onShow() {
+    const a = getApp();
+    if (a && a.applyPageNav) a.applyPageNav("全能单位换算");
+  },
+
   data: {
     tabs: TABS,
     groupKey: 'length',

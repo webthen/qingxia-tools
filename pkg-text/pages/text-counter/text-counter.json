@@ -1,3 +1,4 @@
 {
-  "navigationBarTitleText": "字数统计与大小写转换"
+  "navigationBarTitleText": "字数统计与大小写转换",
+  "disableScroll": false
 }

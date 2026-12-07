@@ -33,10 +33,16 @@ Page({
   },
 
   onLoad(opts) {
+    this._navTitle = '图片编辑 · 裁剪 · 滤镜 · 水印';
     if (opts && opts.mode === 'crop') {
+      this._navTitle = '配图标准比例裁剪';
       this.setData({ cropRatio: '3:4' });
-      wx.setNavigationBarTitle({ title: '配图标准比例裁剪' });
     }
+  },
+
+  onShow() {
+    const app = getApp();
+    if (app && app.applyPageNav) app.applyPageNav(this._navTitle || '图片编辑 · 裁剪 · 滤镜 · 水印');
   },
 
   chooseImage() {

@@ -4,6 +4,11 @@ const { copyText, pasteText } = require('../../../utils/common');
 const app = getApp();
 
 Page({
+  onShow() {
+    const a = getApp();
+    if (a && a.applyPageNav) a.applyPageNav("文本清理 · 脱敏 · 花式字体");
+  },
+
   data: {
     tab: 'clean',
     text: '【示例文本】联系张先生 13812345678，邮箱 demo@example.com。\n访问 https://mp.weixin.qq.com 查看说明。\n联系张先生 13812345678，邮箱 demo@example.com。\n\n示例编号 110101199001011234，内网 192.168.1.25。',

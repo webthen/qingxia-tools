@@ -1,3 +1,4 @@
 {
-  "navigationBarTitleText": "两段文本差异对比"
+  "navigationBarTitleText": "两段文本差异对比",
+  "disableScroll": false
 }

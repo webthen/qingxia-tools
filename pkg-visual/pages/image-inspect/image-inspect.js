@@ -2,6 +2,11 @@ const { formatBytes, copyText, saveImageToAlbum } = require('../../../utils/comm
 const { rgbToHex, rgbToHsl } = require('../../../utils/color-biz');
 
 Page({
+  onShow() {
+    const a = getApp();
+    if (a && a.applyPageNav) a.applyPageNav("图片去定位隐私 & 取色");
+  },
+
   data: {
     srcPath: '',
     info: null,

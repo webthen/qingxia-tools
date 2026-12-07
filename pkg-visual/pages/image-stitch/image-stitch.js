@@ -1,6 +1,11 @@
 const { saveImageToAlbum } = require('../../../utils/common');
 
 Page({
+  onShow() {
+    const a = getApp();
+    if (a && a.applyPageNav) a.applyPageNav("长图拼接与九宫格");
+  },
+
   data: {
     images: [],
     mode: 'vertical', // vertical | horizontal | grid

@@ -29,7 +29,7 @@ view, text, scroll-view, input, textarea, button {
 }
 
 .page-wrap {
-  min-height: 100vh;
+  min-height: 100%;
   padding: 24rpx 28rpx 72rpx;
 }
 

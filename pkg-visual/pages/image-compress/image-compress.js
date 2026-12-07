@@ -1,6 +1,11 @@
 const { formatBytes, saveImageToAlbum } = require('../../../utils/common');
 
 Page({
+  onShow() {
+    const a = getApp();
+    if (a && a.applyPageNav) a.applyPageNav("图片压缩与格式转换");
+  },
+
   data: {
     srcPath: '',
     origWidth: 0,

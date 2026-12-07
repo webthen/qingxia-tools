@@ -1,3 +1,4 @@
+<scroll-view scroll-y class="page-scroll" enable-back-to-top>
 <view class="page-wrap">
   <view class="qx-card fav-summary">
     <view class="row-between">
@@ -56,3 +57,4 @@
     <button class="qx-btn qx-btn-ghost qx-btn-sm qx-btn-block" bindtap="openPrivacy">查看《用户隐私保护指引》</button>
   </view>
 </view>
+</scroll-view>

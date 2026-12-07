@@ -2,6 +2,11 @@ const { saveImageToAlbum, pad2 } = require('../../../utils/common');
 const { toRmbUpper } = require('../../../utils/color-biz');
 
 Page({
+  onShow() {
+    const a = getApp();
+    if (a && a.applyPageNav) a.applyPageNav("个人收支与报价清单");
+  },
+
   data: {
     docType: '收支清单',
     seller: '轻匣工作室',

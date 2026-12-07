@@ -4,6 +4,11 @@ const { copyText, pasteText } = require('../../../utils/common');
 const app = getApp();
 
 Page({
+  onShow() {
+    const a = getApp();
+    if (a && a.applyPageNav) a.applyPageNav("字数统计与大小写转换");
+  },
+
   data: {
     tab: 'counter',
     text: '轻匣工具箱：精选手机高频离线工具，在微信小程序里随时打开即用！',

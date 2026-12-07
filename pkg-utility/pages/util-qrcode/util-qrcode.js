@@ -4,6 +4,11 @@ const { copyText, pasteText, saveImageToAlbum } = require('../../../utils/common
 const app = getApp();
 
 Page({
+  onShow() {
+    const a = getApp();
+    if (a && a.applyPageNav) a.applyPageNav("二维码生成 & 扫码识别");
+  },
+
   data: {
     mode: 'text', // text | wifi | vcard
     text: '轻匣工具箱 · 高效本地离线工具',
