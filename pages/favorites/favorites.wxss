@@ -1,0 +1,29 @@
+.fav-summary {
+  background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);
+  border: 1rpx solid #99f6e4;
+}
+
+.sum-title { font-size: 32rpx; font-weight: 800; color: var(--ink); }
+.sum-sub { font-size: 23rpx; color: var(--muted); margin-top: 4rpx; }
+
+.fav-item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.fav-ico {
+  width: 70rpx;
+  height: 70rpx;
+  border-radius: 18rpx;
+  background: var(--primary-tint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  flex-shrink: 0;
+}
+
+.fav-name { font-size: 27rpx; font-weight: 700; }
+.fav-desc { font-size: 22rpx; color: var(--muted); margin-top: 2rpx; }
+.empty-box { text-align: center; color: var(--muted); padding: 40rpx 20rpx; }

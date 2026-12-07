@@ -1,0 +1,14 @@
+.qr-img {
+  width: 440rpx;
+  height: 440rpx;
+  border: 1rpx solid rgba(15,23,42,0.08);
+  border-radius: 14rpx;
+  background: #fff;
+}
+
+.scan-box {
+  background: var(--surface);
+  border: 1rpx solid #e2e8f0;
+  border-radius: 10rpx;
+  padding: 16rpx;
+}

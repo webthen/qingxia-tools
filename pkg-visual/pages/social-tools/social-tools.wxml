@@ -1,0 +1,30 @@
+<view class="page-wrap">
+  <view class="qx-card">
+    <view class="row-between mb-12">
+      <text class="qx-label" style="margin:0;">输入文案内容</text>
+      <button class="qx-btn qx-btn-ghost qx-btn-sm" bindtap="pasteCaption">粘贴</button>
+    </view>
+    <textarea class="qx-textarea" style="min-height:280rpx;" value="{{caption}}" bindinput="onCaptionInput" maxlength="-1" />
+    <view class="stat-grid mt-16">
+      <view class="stat-box"><text class="stat-val">{{stats.len}}</text><text class="stat-lbl">总字数</text></view>
+      <view class="stat-box"><text class="stat-val">{{stats.lines}}</text><text class="stat-lbl">行数</text></view>
+      <view class="stat-box"><text class="stat-val">{{stats.hashtags}}</text><text class="stat-lbl">#话题数</text></view>
+    </view>
+    <view class="tip-bar mt-16">{{stats.wechatStatus}}</view>
+    <view class="row-wrap mt-16">
+      <button class="qx-btn qx-btn-ghost qx-btn-sm" bindtap="formatWechatSpacing">保留段落空行</button>
+      <button class="qx-btn qx-btn-ghost qx-btn-sm" bindtap="sortHashtagsToBottom">#话题归集到底部</button>
+    </view>
+    <button class="qx-btn qx-btn-mint qx-btn-block mt-16" bindtap="copyCaption">一键复制排版文案</button>
+  </view>
+
+  <view class="qx-card">
+    <view class="row-between">
+      <view>
+        <view style="font-weight:800;">需要配图尺寸裁剪？</view>
+        <view class="text-muted">支持竖版 3:4、方形 1:1、横版 4:3、壁纸 9:16</view>
+      </view>
+      <button class="qx-btn qx-btn-primary qx-btn-sm" bindtap="goCrop">去裁剪 ›</button>
+    </view>
+  </view>
+</view>

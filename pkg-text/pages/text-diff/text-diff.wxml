@@ -1,0 +1,24 @@
+<view class="page-wrap">
+  <view class="qx-card">
+    <text class="qx-label">原文本 (旧版本)</text>
+    <textarea class="qx-textarea mb-16" style="min-height:150rpx;" value="{{oldText}}" bindinput="onOldInput" maxlength="-1" />
+    <text class="qx-label">新文本 (新版本)</text>
+    <textarea class="qx-textarea" style="min-height:150rpx;" value="{{newText}}" bindinput="onNewInput" maxlength="-1" />
+  </view>
+
+  <view class="qx-card">
+    <view class="qx-section-title">
+      <text>逐行差异对比结果</text>
+      <view class="row gap-12">
+        <text class="qx-tag" style="background:#dcfce7;">新增 +{{diffSummary.add}}</text>
+        <text class="qx-tag" style="background:#fee2e2;">删除 -{{diffSummary.del}}</text>
+      </view>
+    </view>
+    <view class="diff-box">
+      <view wx:for="{{diffRows}}" wx:key="index" class="diff-line diff-{{item.type}}">
+        <text class="diff-sign">{{item.type === 'add' ? '+' : item.type === 'del' ? '-' : ' '}}</text>
+        <text class="diff-txt qx-code">{{item.text}}</text>
+      </view>
+    </view>
+  </view>
+</view>

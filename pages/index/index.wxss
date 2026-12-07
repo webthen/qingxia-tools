@@ -1,0 +1,233 @@
+/* 轻匣原创翠青渐变头图 */
+.qx-hero {
+  background: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #14b8a6 100%);
+  border-radius: 28rpx;
+  padding: 28rpx;
+  color: #ffffff;
+  box-shadow: 0 14rpx 32rpx rgba(13, 148, 136, 0.24);
+  margin-bottom: 20rpx;
+}
+
+.qx-emblem {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 20rpx;
+  background: rgba(255, 255, 255, 0.22);
+  border: 2rpx solid rgba(255, 255, 255, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-6deg);
+}
+
+.emblem-inner {
+  font-size: 34rpx;
+  font-weight: 800;
+  color: #ffffff;
+  transform: rotate(6deg);
+}
+
+.hero-title {
+  font-size: 36rpx;
+  font-weight: 800;
+  letter-spacing: 1rpx;
+  line-height: 1.15;
+}
+
+.hero-sub {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 4rpx;
+}
+
+.hero-scan-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1rpx solid rgba(255, 255, 255, 0.35);
+  border-radius: 999rpx;
+  padding: 10rpx 22rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.hero-search {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 999rpx;
+  padding: 0 22rpx;
+  height: 78rpx;
+  box-shadow: 0 6rpx 16rpx rgba(15, 23, 42, 0.08);
+}
+
+.search-ico { margin-right: 12rpx; font-size: 26rpx; }
+.search-inp { flex: 1; font-size: 25rpx; color: var(--ink); height: 100%; }
+.search-clr { padding: 10rpx; font-weight: 700; color: var(--muted); }
+
+/* 剪贴板识别条 */
+.clip-pill {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  background: linear-gradient(90deg, #f0fdfa 0%, #ffffff 100%);
+  border: 1rpx solid #99f6e4;
+  margin-bottom: 24rpx;
+}
+
+.clip-dot {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 16rpx;
+  background: var(--primary-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+}
+
+.clip-title { font-size: 26rpx; font-weight: 700; color: var(--primary-dark); }
+.clip-sub { font-size: 22rpx; color: var(--muted); }
+.clip-arrow { font-size: 24rpx; font-weight: 700; color: var(--primary); }
+
+.clip-active {
+  background: #f0fdfa;
+  border: 1rpx solid #5eead4;
+}
+
+.clip-det-title { font-weight: 700; font-size: 26rpx; color: var(--ink); }
+.clip-x { padding: 4rpx 12rpx; color: var(--muted); font-weight: 700; }
+.clip-prev {
+  margin-top: 10rpx;
+  background: #ffffff;
+  border-radius: 12rpx;
+  padding: 12rpx 16rpx;
+  color: var(--muted);
+  border: 1rpx solid #e2e8f0;
+}
+
+/* 最近用过 */
+.recent-scroll { width: 100%; white-space: nowrap; }
+.recent-track { display: inline-flex; gap: 14rpx; padding: 4rpx 2rpx 8rpx; }
+.recent-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  background: #ffffff;
+  border: 1rpx solid var(--border);
+  border-radius: 999rpx;
+  padding: 12rpx 22rpx;
+  box-shadow: var(--shadow-sm);
+}
+.recent-ico { font-size: 26rpx; }
+.recent-txt { font-size: 24rpx; font-weight: 600; color: var(--ink); }
+
+/* 8 大分类 Bento */
+.cat-bento { padding: 22rpx 16rpx; }
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  row-gap: 20rpx;
+  column-gap: 8rpx;
+}
+
+.cat-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cat-orb {
+  width: 82rpx;
+  height: 82rpx;
+  border-radius: 26rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  margin-bottom: 8rpx;
+}
+
+.cat-name { font-size: 24rpx; font-weight: 600; color: var(--ink); }
+
+/* 常用网格 */
+.fav-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14rpx;
+}
+
+.fav-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 22rpx 12rpx;
+}
+.fav-tile-ico { font-size: 38rpx; margin-bottom: 10rpx; }
+.fav-tile-name { font-size: 23rpx; font-weight: 600; line-height: 1.35; color: var(--ink); }
+
+/* 高频双列 Bento 卡片 */
+.hot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16rpx;
+}
+
+.hot-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20rpx;
+}
+
+.hot-ico {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 18rpx;
+  background: var(--primary-tint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+}
+
+.hot-title {
+  font-size: 27rpx;
+  font-weight: 700;
+  margin-top: 14rpx;
+  color: var(--ink);
+}
+
+.hot-desc {
+  font-size: 22rpx;
+  color: var(--muted);
+  margin-top: 6rpx;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 搜索列表行 */
+.tool-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.tool-badge {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 18rpx;
+  background: var(--primary-tint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  flex-shrink: 0;
+}
+
+.tool-name { font-size: 28rpx; font-weight: 700; }
+.tool-desc { font-size: 22rpx; color: var(--muted); margin-top: 4rpx; }
+.fav-btn { font-size: 34rpx; padding: 6rpx 10rpx; color: #cbd5e1; }
+.fav-on { color: #f59e0b; }
+.empty-box { text-align: center; color: var(--muted); padding: 48rpx 24rpx; }

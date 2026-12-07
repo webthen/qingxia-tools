@@ -1,0 +1,41 @@
+<view class="page-wrap">
+  <view class="qx-card">
+    <view class="qx-tabs">
+      <view class="qx-tab {{docType === '收支清单' ? 'qx-tab-active' : ''}}" bindtap="setDocType" data-val="收支清单">收支清单</view>
+      <view class="qx-tab {{docType === '报价草稿' ? 'qx-tab-active' : ''}}" bindtap="setDocType" data-val="报价草稿">报价草稿</view>
+      <view class="qx-tab {{docType === '费用明细' ? 'qx-tab-active' : ''}}" bindtap="setDocType" data-val="费用明细">费用明细</view>
+    </view>
+
+    <text class="qx-label">开具方</text>
+    <input class="qx-input mb-12" value="{{seller}}" data-k="seller" bindinput="onField" />
+    <text class="qx-label">客户 / 抬头</text>
+    <input class="qx-input mb-12" value="{{buyer}}" data-k="buyer" bindinput="onField" />
+    <text class="qx-label">单据编号</text>
+    <input class="qx-input qx-code" value="{{docNo}}" data-k="docNo" bindinput="onField" />
+  </view>
+
+  <view class="qx-card">
+    <view class="row-between mb-12">
+      <text class="qx-section-title" style="margin:0;">明细条目</text>
+      <button class="qx-btn qx-btn-primary qx-btn-sm" bindtap="addItem">+ 加一行</button>
+    </view>
+    <view wx:for="{{items}}" wx:key="index" class="item-card mb-12">
+      <input class="qx-input mb-12" placeholder="品名/服务" value="{{item.name}}" data-idx="{{index}}" data-f="name" bindinput="onItemInput" />
+      <view class="row gap-12">
+        <input class="qx-input flex-1" type="digit" placeholder="数量" value="{{item.qty}}" data-idx="{{index}}" data-f="qty" bindinput="onItemInput" />
+        <input class="qx-input flex-1" type="digit" placeholder="单价" value="{{item.price}}" data-idx="{{index}}" data-f="price" bindinput="onItemInput" />
+        <view class="qx-btn qx-btn-danger qx-btn-sm" bindtap="removeItem" data-idx="{{index}}">删</view>
+      </view>
+    </view>
+    <view class="total-bar">合计：¥ {{totalYuan}}（{{totalUpper}}）</view>
+    <view class="text-muted mt-16">注：仅供个人记账与沟通草稿参考，不作为正式财务或税务凭证。</view>
+    <button class="qx-btn qx-btn-mint qx-btn-block mt-16" bindtap="generatePoster">生成清单图片</button>
+  </view>
+
+  <view class="qx-card" wx:if="{{outImg}}">
+    <image src="{{outImg}}" mode="widthFix" style="width:100%;border:1rpx solid #e2e8f0;border-radius:16rpx;" bindtap="previewImg" />
+    <button class="qx-btn qx-btn-block mt-16" bindtap="saveImg">保存到相册</button>
+  </view>
+
+  <canvas type="2d" id="invCanvas" style="position:fixed;left:-9999px;top:-9999px;width:300px;height:300px;"></canvas>
+</view>

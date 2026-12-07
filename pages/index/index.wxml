@@ -1,0 +1,139 @@
+<view class="page-wrap">
+  <!-- 原创翠青渐变头图 Hero -->
+  <view class="qx-hero">
+    <view class="row-between">
+      <view class="row gap-12">
+        <view class="qx-emblem">
+          <view class="emblem-inner">匣</view>
+        </view>
+        <view>
+          <view class="hero-title">轻匣工具箱</view>
+          <view class="hero-sub">纯本地离线 · {{totalTools}} 款高频效率工具</view>
+        </view>
+      </view>
+      <view class="hero-scan-btn" bindtap="onQuickScan">📷 扫一扫</view>
+    </view>
+
+    <!-- 悬浮圆角搜索胶囊 -->
+    <view class="hero-search mt-16">
+      <text class="search-ico">🔍</text>
+      <input
+        class="search-inp"
+        placeholder="搜功能：压缩 / 拼图 / PDF / 二维码 / 脱敏 / 房贷"
+        placeholder-style="color:#94a3b8;"
+        value="{{query}}"
+        bindinput="onSearchInput"
+        confirm-type="search"
+      />
+      <view wx:if="{{query}}" class="search-clr" bindtap="clearSearch">✕</view>
+    </view>
+  </view>
+
+  <!-- 剪贴板智能直达条 -->
+  <view class="qx-card-sm clip-pill" wx:if="{{!clipboardIntent}}" bindtap="onSmartClipboard">
+    <view class="clip-dot">⚡</view>
+    <view class="flex-1">
+      <view class="clip-title">剪贴板智能识别</view>
+      <view class="clip-sub">复制了链接、金额、手机号或文案？点此一键处理</view>
+    </view>
+    <text class="clip-arrow">识别 ›</text>
+  </view>
+  <view class="qx-card clip-active" wx:else>
+    <view class="row-between">
+      <view class="row gap-12">
+        <text class="qx-tag">已识别</text>
+        <text class="clip-det-title">{{clipboardIntent.label}}</text>
+      </view>
+      <view class="clip-x" bindtap="dismissClipboard">✕</view>
+    </view>
+    <view class="clip-prev qx-code">{{clipboardIntent.preview}}</view>
+    <button class="qx-btn qx-btn-sm qx-btn-block mt-16" bindtap="launchClipboardIntent">
+      {{clipboardIntent.actionText}} →
+    </button>
+  </view>
+
+  <!-- 搜索结果视图 -->
+  <view wx:if="{{query}}">
+    <view class="qx-section-title">
+      <text>匹配工具 ({{searchResults.length}})</text>
+      <text class="text-muted" bindtap="clearSearch">返回首页</text>
+    </view>
+    <view wx:if="{{searchResults.length === 0}}" class="qx-card empty-box">
+      <text>未找到匹配 “{{query}}” 的工具，试试“图片”“PDF”“脱敏”“房贷”</text>
+    </view>
+    <view wx:for="{{searchResults}}" wx:key="id" class="qx-card-sm tool-row mb-12" bindtap="openTool" data-id="{{item.id}}">
+      <view class="tool-badge">{{item.icon}}</view>
+      <view class="flex-1">
+        <view class="tool-name">{{item.name}}</view>
+        <view class="tool-desc">{{item.shortDesc}}</view>
+      </view>
+      <view class="fav-btn {{item.isFav ? 'fav-on' : ''}}" catchtap="toggleFav" data-id="{{item.id}}">{{item.isFav ? '★' : '☆'}}</view>
+    </view>
+  </view>
+
+  <!-- 默认首页视图 -->
+  <view wx:else>
+    <!-- 最近使用横向胶囊 -->
+    <view wx:if="{{recentTools.length > 0}}" class="mb-16">
+      <view class="qx-section-title">
+        <text>最近用过</text>
+        <text class="text-muted" bindtap="goFavorites">管理 ›</text>
+      </view>
+      <scroll-view scroll-x class="recent-scroll" enable-flex>
+        <view class="recent-track">
+          <view wx:for="{{recentTools}}" wx:key="id" class="recent-pill" bindtap="openTool" data-id="{{item.id}}">
+            <text class="recent-ico">{{item.icon}}</text>
+            <text class="recent-txt">{{item.name}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 7 大高频场景分类 + 全部入口 (4x2 均衡 Bento 卡片) -->
+    <view class="qx-section-title">
+      <text>高频功能分类</text>
+      <text class="text-muted" bindtap="goCategories">全部分类 ›</text>
+    </view>
+    <view class="qx-card cat-bento">
+      <view class="cat-grid">
+        <view wx:for="{{categories}}" wx:key="id" class="cat-cell" bindtap="openCategory" data-id="{{item.id}}">
+          <view class="cat-orb" style="background: {{item.color}};">{{item.icon}}</view>
+          <view class="cat-name">{{item.name}}</view>
+        </view>
+        <view class="cat-cell" bindtap="goCategories">
+          <view class="cat-orb" style="background: #f1f5f9;">🗂️</view>
+          <view class="cat-name">全部工具</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 我的置顶常用 (3列精致瓷片) -->
+    <view wx:if="{{favoriteTools.length > 0}}" class="mb-16">
+      <view class="qx-section-title">
+        <text>常用快捷入口</text>
+        <text class="text-muted" bindtap="goFavorites">编辑收藏 ›</text>
+      </view>
+      <view class="fav-grid">
+        <view wx:for="{{favoriteTools}}" wx:key="id" class="qx-card-sm fav-tile" bindtap="openTool" data-id="{{item.id}}">
+          <view class="fav-tile-ico">{{item.icon}}</view>
+          <view class="fav-tile-name">{{item.name}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 热门工具 (双列 Bento 卡片) -->
+    <view class="qx-section-title mt-16">
+      <text>高频推荐</text>
+    </view>
+    <view class="hot-grid">
+      <view wx:for="{{hotTools}}" wx:key="id" class="qx-card-sm hot-card" bindtap="openTool" data-id="{{item.id}}">
+        <view class="row-between">
+          <view class="hot-ico">{{item.icon}}</view>
+          <view class="fav-btn {{item.isFav ? 'fav-on' : ''}}" catchtap="toggleFav" data-id="{{item.id}}">{{item.isFav ? '★' : '☆'}}</view>
+        </view>
+        <view class="hot-title">{{item.name}}</view>
+        <view class="hot-desc">{{item.shortDesc}}</view>
+      </view>
+    </view>
+  </view>
+</view>

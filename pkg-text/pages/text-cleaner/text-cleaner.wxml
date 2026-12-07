@@ -1,0 +1,70 @@
+<view class="page-wrap">
+  <view class="qx-tabs">
+    <view class="qx-tab {{tab === 'clean' ? 'qx-tab-active' : ''}}" bindtap="setTab" data-val="clean">文本清理提取</view>
+    <view class="qx-tab {{tab === 'redact' ? 'qx-tab-active' : ''}}" bindtap="setTab" data-val="redact">隐私脱敏</view>
+    <view class="qx-tab {{tab === 'fancy' ? 'qx-tab-active' : ''}}" bindtap="setTab" data-val="fancy">花式字体</view>
+  </view>
+
+  <view wx:if="{{tab !== 'fancy'}}" class="qx-card">
+    <view class="row-between mb-12">
+      <text class="qx-label" style="margin:0;">待处理文本</text>
+      <view class="row gap-12">
+        <button class="qx-btn qx-btn-ghost qx-btn-sm" bindtap="paste">粘贴</button>
+        <button class="qx-btn qx-btn-sm" bindtap="copyMain">复制</button>
+      </view>
+    </view>
+    <textarea class="qx-textarea" value="{{text}}" bindinput="onTextInput" maxlength="-1" />
+  </view>
+
+  <view wx:if="{{tab === 'clean'}}">
+    <view class="qx-card">
+      <text class="qx-label">常用行处理（点击立即生效）</text>
+      <view class="row-wrap mb-16">
+        <button class="qx-btn qx-btn-ghost qx-btn-sm" bindtap="trimLines">去首尾空格</button>
+        <button class="qx-btn qx-btn-ghost qx-btn-sm" bindtap="removeEmpty">删空行</button>
+        <button class="qx-btn qx-btn-ghost qx-btn-sm" bindtap="dedupeLines">行去重</button>
+        <button class="qx-btn qx-btn-ghost qx-btn-sm" bindtap="sortLines">行排序</button>
+        <button class="qx-btn qx-btn-ghost qx-btn-sm" bindtap="reverseLines">行倒序</button>
+        <button class="qx-btn qx-btn-ghost qx-btn-sm" bindtap="addLineNumbers">加行号</button>
+      </view>
+
+      <text class="qx-label">查找与全部替换</text>
+      <view class="row gap-12 mb-16">
+        <input class="qx-input flex-1" placeholder="查找" value="{{findStr}}" bindinput="onFindInput" />
+        <input class="qx-input flex-1" placeholder="替换为" value="{{replaceStr}}" bindinput="onReplaceInput" />
+        <button class="qx-btn qx-btn-primary qx-btn-sm" bindtap="doReplace">替换</button>
+      </view>
+
+      <text class="qx-label">智能提取信息</text>
+      <view class="row-wrap">
+        <button class="qx-btn qx-btn-mint qx-btn-sm" bindtap="extractType" data-type="url">提取网址</button>
+        <button class="qx-btn qx-btn-mint qx-btn-sm" bindtap="extractType" data-type="email">提取邮箱</button>
+        <button class="qx-btn qx-btn-mint qx-btn-sm" bindtap="extractType" data-type="phone">提取手机号</button>
+        <button class="qx-btn qx-btn-mint qx-btn-sm" bindtap="extractType" data-type="tag">提取#话题</button>
+      </view>
+      <view wx:if="{{extracted}}" class="mt-16">
+        <textarea class="qx-textarea qx-code" value="{{extracted}}" maxlength="-1" />
+        <button class="qx-btn qx-btn-sm mt-16" bindtap="copyExtracted">复制提取结果</button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{tab === 'redact'}}" class="qx-card">
+    <view class="qx-section-title">
+      <text>自动脱敏结果</text>
+      <text class="qx-tag" style="background:#ccfbf1;color:#0f766e;">已打码 {{redactCount}} 处</text>
+    </view>
+    <text class="qx-label">自动遮蔽：手机号 / 身份证 / 邮箱 / 银行卡 / IP地址</text>
+    <textarea class="qx-textarea" value="{{redactOut}}" bindinput="onRedactOutInput" maxlength="-1" />
+    <button class="qx-btn qx-btn-mint qx-btn-block mt-16" bindtap="copyRedacted">复制脱敏后文本</button>
+  </view>
+
+  <view wx:if="{{tab === 'fancy'}}" class="qx-card">
+    <text class="qx-label">输入英文字母 / 数字</text>
+    <input class="qx-input mb-16" value="{{fancyInput}}" bindinput="onFancyInput" />
+    <view wx:for="{{fancyList}}" wx:key="label" class="fancy-row" bindtap="copyVal" data-val="{{item.value}}">
+      <view class="text-muted">{{item.label}}</view>
+      <view style="font-size:32rpx;margin-top:4rpx;">{{item.value}}</view>
+    </view>
+  </view>
+</view>

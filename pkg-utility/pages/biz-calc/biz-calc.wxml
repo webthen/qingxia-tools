@@ -1,0 +1,73 @@
+<view class="page-wrap">
+  <view class="qx-tabs">
+    <view class="qx-tab {{tab === 'mortgage' ? 'qx-tab-active' : ''}}" bindtap="setTab" data-val="mortgage">房贷计算</view>
+    <view class="qx-tab {{tab === 'profit' ? 'qx-tab-active' : ''}}" bindtap="setTab" data-val="profit">利润 / 复利</view>
+    <view class="qx-tab {{tab === 'rmb' ? 'qx-tab-active' : ''}}" bindtap="setTab" data-val="rmb">人民币大写</view>
+  </view>
+
+  <view wx:if="{{tab === 'mortgage'}}">
+    <view class="qx-card">
+      <view class="row gap-16">
+        <view class="flex-1"><text class="qx-label">贷款额 (万元)</text><input class="qx-input" type="digit" value="{{loanWan}}" data-k="loanWan" bindinput="onField" /></view>
+        <view class="flex-1"><text class="qx-label">年利率 (%)</text><input class="qx-input" type="digit" value="{{ratePct}}" data-k="ratePct" bindinput="onField" /></view>
+        <view class="flex-1"><text class="qx-label">期限 (年)</text><input class="qx-input" type="number" value="{{years}}" data-k="years" bindinput="onField" /></view>
+      </view>
+    </view>
+
+    <view class="qx-card" wx:if="{{mortgageRes}}">
+      <view class="qx-section-title"><text>等额本息 (每月固定)</text></view>
+      <view class="stat-grid mb-16">
+        <view class="stat-box"><text class="stat-val">{{mortgageRes.equalInstallment.monthly}}</text><text class="stat-lbl">月供 (元)</text></view>
+        <view class="stat-box"><text class="stat-val">{{mortgageRes.equalInstallment.totalInterest}}</text><text class="stat-lbl">总利息 (元)</text></view>
+        <view class="stat-box"><text class="stat-val">{{mortgageRes.months}}</text><text class="stat-lbl">总期数 (月)</text></view>
+      </view>
+
+      <view class="qx-section-title mt-16"><text>等额本金 (逐月递减 {{mortgageRes.equalPrincipal.monthlyDrop}}元)</text></view>
+      <view class="stat-grid">
+        <view class="stat-box"><text class="stat-val">{{mortgageRes.equalPrincipal.firstMonth}}</text><text class="stat-lbl">首月月供</text></view>
+        <view class="stat-box"><text class="stat-val">{{mortgageRes.equalPrincipal.lastMonth}}</text><text class="stat-lbl">末月月供</text></view>
+        <view class="stat-box"><text class="stat-val">{{mortgageRes.equalPrincipal.totalInterest}}</text><text class="stat-lbl">总利息 (元)</text></view>
+      </view>
+      <view class="text-muted mt-16">注：测算结果仅供参考，实际月供与利率以银行合同约定为准。</view>
+    </view>
+  </view>
+
+  <view wx:if="{{tab === 'profit'}}">
+    <view class="qx-card">
+      <view class="qx-section-title"><text>利润率 / 加价率 / 盈亏平衡</text></view>
+      <view class="row gap-12">
+        <view class="flex-1"><text class="qx-label">单件成本</text><input class="qx-input" type="digit" value="{{cost}}" data-k="cost" bindinput="onField" /></view>
+        <view class="flex-1"><text class="qx-label">售价</text><input class="qx-input" type="digit" value="{{price}}" data-k="price" bindinput="onField" /></view>
+        <view class="flex-1"><text class="qx-label">固定成本</text><input class="qx-input" type="digit" value="{{fixedCost}}" data-k="fixedCost" bindinput="onField" /></view>
+      </view>
+      <view wx:if="{{profitRes}}" class="stat-grid mt-16">
+        <view class="stat-box"><text class="stat-val">{{profitRes.margin}}%</text><text class="stat-lbl">毛利率</text></view>
+        <view class="stat-box"><text class="stat-val">{{profitRes.markup}}%</text><text class="stat-lbl">加价率</text></view>
+        <view class="stat-box"><text class="stat-val">{{profitRes.breakEvenUnits}}</text><text class="stat-lbl">保本销量(件)</text></view>
+      </view>
+    </view>
+
+    <view class="qx-card">
+      <view class="qx-section-title"><text>复利与 ROI 计算</text></view>
+      <view class="row gap-12">
+        <view class="flex-1"><text class="qx-label">本金</text><input class="qx-input" type="digit" value="{{principal}}" data-k="principal" bindinput="onField" /></view>
+        <view class="flex-1"><text class="qx-label">年化 %</text><input class="qx-input" type="digit" value="{{annualPct}}" data-k="annualPct" bindinput="onField" /></view>
+        <view class="flex-1"><text class="qx-label">年限</text><input class="qx-input" type="number" value="{{compYears}}" data-k="compYears" bindinput="onField" /></view>
+      </view>
+      <view wx:if="{{compRes}}" class="stat-grid mt-16">
+        <view class="stat-box"><text class="stat-val">{{compRes.total}}</text><text class="stat-lbl">期末总额</text></view>
+        <view class="stat-box"><text class="stat-val">{{compRes.interest}}</text><text class="stat-lbl">累计收益</text></view>
+        <view class="stat-box"><text class="stat-val">{{compRes.roi}}%</text><text class="stat-lbl">总回报 ROI</text></view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{tab === 'rmb'}}">
+    <view class="qx-card">
+      <text class="qx-label">输入数字金额 (元)</text>
+      <input class="qx-input qx-code mb-16" type="digit" value="{{rmbInput}}" data-k="rmbInput" bindinput="onField" />
+      <view class="rmb-box">{{rmbUpper}}</view>
+      <button class="qx-btn qx-btn-mint qx-btn-block mt-16" bindtap="copyRmb">复制大写金额</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,10 @@
+.unit-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx;
+  border-bottom: 1rpx solid #f1f5f9;
+}
+
+.unit-name { font-size: 25rpx; color: var(--muted); }
+.unit-val { font-size: 30rpx; font-weight: 800; color: var(--ink); }

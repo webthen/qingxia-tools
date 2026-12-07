@@ -1,0 +1,7 @@
+# 微信小程序本地私有配置与开发缓存
+project.private.config.json
+.DS_Store
+Thumbs.db
+node_modules/
+miniprogram_npm/
+*.log

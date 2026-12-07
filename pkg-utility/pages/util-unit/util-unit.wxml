@@ -1,0 +1,26 @@
+<view class="page-wrap">
+  <view class="qx-tabs">
+    <view wx:for="{{tabs}}" wx:key="id" class="qx-tab {{groupKey === item.id ? 'qx-tab-active' : ''}}" bindtap="onTapGroup" data-id="{{item.id}}">
+      {{item.name}}
+    </view>
+  </view>
+
+  <view class="qx-card">
+    <text class="qx-label">输入数值</text>
+    <input class="qx-input qx-code mb-16" type="digit" value="{{inputValue}}" bindinput="onInputVal" />
+    <text class="qx-label">源单位</text>
+    <view class="qx-tabs">
+      <view wx:for="{{unitsList}}" wx:key="id" class="qx-tab {{fromUnit === item.id ? 'qx-tab-active' : ''}}" bindtap="onSelectUnit" data-id="{{item.id}}">
+        {{item.name}}
+      </view>
+    </view>
+  </view>
+
+  <view class="qx-card">
+    <view class="qx-section-title"><text>实时联动结果（点击复制）</text></view>
+    <view wx:for="{{results}}" wx:key="id" class="unit-row" bindtap="copyVal" data-val="{{item.value}}">
+      <text class="unit-name">{{item.name}}</text>
+      <text class="unit-val qx-code">{{item.value}}</text>
+    </view>
+  </view>
+</view>

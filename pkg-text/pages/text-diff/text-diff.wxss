@@ -1,0 +1,19 @@
+.diff-box {
+  border: 1rpx solid #e2e8f0;
+  border-radius: 10rpx;
+  overflow: hidden;
+  background: #fff;
+}
+
+.diff-line {
+  display: flex;
+  padding: 8rpx 12rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.diff-add { background: #dcfce7; color: #166534; }
+.diff-del { background: #fee2e2; color: #991b1b; }
+.diff-same { background: #ffffff; color: #333333; }
+
+.diff-sign { width: 32rpx; font-weight: 900; font-family: monospace; flex-shrink: 0; }
+.diff-txt { flex: 1; white-space: pre-wrap; }

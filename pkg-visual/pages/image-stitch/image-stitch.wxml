@@ -1,0 +1,57 @@
+<view class="page-wrap">
+  <view class="qx-card">
+    <view class="row-between mb-12">
+      <text class="qx-section-title" style="margin:0;">已选图片 ({{images.length}})</text>
+      <button class="qx-btn qx-btn-primary qx-btn-sm" bindtap="addImages">+ 添加图片</button>
+    </view>
+
+    <view wx:if="{{images.length === 0}}" class="empty-box" bindtap="addImages">点击添加 2~9 张图片进行拼接</view>
+
+    <view wx:for="{{images}}" wx:key="path" class="img-item">
+      <image src="{{item.path}}" mode="aspectFill" class="thumb" />
+      <view class="flex-1">
+        <view class="qx-code">图 #{{index + 1}}</view>
+        <view class="text-muted">{{item.w}} × {{item.h}}</view>
+      </view>
+      <view class="row gap-12">
+        <view class="qx-btn qx-btn-ghost qx-btn-sm" bindtap="moveUp" data-idx="{{index}}">↑</view>
+        <view class="qx-btn qx-btn-danger qx-btn-sm" bindtap="removeAt" data-idx="{{index}}">删</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="qx-card" wx:if="{{images.length >= 2}}">
+    <text class="qx-label">拼接方式</text>
+    <view class="qx-tabs">
+      <view class="qx-tab {{mode === 'vertical' ? 'qx-tab-active' : ''}}" bindtap="setMode" data-val="vertical">纵向长图</view>
+      <view class="qx-tab {{mode === 'horizontal' ? 'qx-tab-active' : ''}}" bindtap="setMode" data-val="horizontal">横向拼接</view>
+      <view class="qx-tab {{mode === 'grid' ? 'qx-tab-active' : ''}}" bindtap="setMode" data-val="grid">网格拼图</view>
+    </view>
+
+    <view class="row-between">
+      <text class="qx-label">图片间距</text>
+      <text class="qx-tag">{{gapPx}} px</text>
+    </view>
+    <slider min="0" max="40" value="{{gapPx}}" activeColor="#0d9488" bindchange="onGapChange" />
+
+    <text class="qx-label mt-16">背景底色</text>
+    <view class="qx-tabs">
+      <view class="qx-tab {{bgColor === '#ffffff' ? 'qx-tab-active' : ''}}" bindtap="setBg" data-val="#ffffff">纯白</view>
+      <view class="qx-tab {{bgColor === '#111111' ? 'qx-tab-active' : ''}}" bindtap="setBg" data-val="#111111">纯黑</view>
+      <view class="qx-tab {{bgColor === '#f4f0e8' ? 'qx-tab-active' : ''}}" bindtap="setBg" data-val="#f4f0e8">暖米</view>
+    </view>
+
+    <button class="qx-btn qx-btn-mint qx-btn-block mt-16" bindtap="stitch">生成拼接大图</button>
+  </view>
+
+  <view class="qx-card" wx:if="{{outPath}}">
+    <view class="qx-section-title"><text>拼接结果</text></view>
+    <image src="{{outPath}}" mode="widthFix" class="out-img" bindtap="previewOut" />
+    <view class="row gap-16 mt-16">
+      <button class="qx-btn qx-btn-ghost flex-1" bindtap="previewOut">大图预览</button>
+      <button class="qx-btn flex-1" bindtap="saveResult">保存到相册</button>
+    </view>
+  </view>
+
+  <canvas type="2d" id="stitchCanvas" style="position:fixed;left:-9999px;top:-9999px;width:300px;height:300px;"></canvas>
+</view>

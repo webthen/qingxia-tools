@@ -1,0 +1,50 @@
+<view class="page-wrap">
+  <view class="qx-card">
+    <view class="row-between mb-12">
+      <button class="qx-btn qx-btn-primary qx-btn-sm" bindtap="chooseImage">{{srcPath ? '换图' : '选择图片'}}</button>
+      <view class="row gap-12" wx:if="{{srcPath}}">
+        <button class="qx-btn qx-btn-ghost qx-btn-sm" bindtap="resetAll">重置</button>
+        <button class="qx-btn qx-btn-sm" bindtap="saveResult">保存相册</button>
+      </view>
+    </view>
+    <image wx:if="{{outPath || srcPath}}" src="{{outPath || srcPath}}" mode="aspectFit" class="edit-preview" bindtap="previewOut" />
+    <view wx:else class="empty-drop" bindtap="chooseImage">点击选择图片开始编辑</view>
+  </view>
+
+  <view class="qx-card" wx:if="{{srcPath}}">
+    <text class="qx-label">旋转与翻转</text>
+    <view class="row-wrap mb-16">
+      <button class="qx-btn qx-btn-ghost qx-btn-sm" bindtap="rotate90">↻ 旋转90° ({{rotateDeg}}°)</button>
+      <button class="qx-btn qx-btn-ghost qx-btn-sm" bindtap="toggleFlipH">⇄ 水平翻转</button>
+      <button class="qx-btn qx-btn-ghost qx-btn-sm" bindtap="toggleFlipV">⇅ 垂直翻转</button>
+    </view>
+
+    <text class="qx-label">裁剪比例（居中裁切）</text>
+    <view class="qx-tabs">
+      <view wx:for="{{ratios}}" wx:key="id" class="qx-tab {{cropRatio === item.id ? 'qx-tab-active' : ''}}" bindtap="setRatio" data-id="{{item.id}}">
+        {{item.name}}
+      </view>
+    </view>
+
+    <text class="qx-label">滤镜调色</text>
+    <view class="qx-tabs">
+      <view wx:for="{{filters}}" wx:key="id" class="qx-tab {{filter === item.id ? 'qx-tab-active' : ''}}" bindtap="setFilter" data-id="{{item.id}}">
+        {{item.name}}
+      </view>
+    </view>
+
+    <view class="row-between">
+      <text class="qx-label">圆角裁剪 (PNG透明)</text>
+      <text class="qx-tag">{{radiusPct}}%</text>
+    </view>
+    <slider min="0" max="100" value="{{radiusPct}}" activeColor="#0d9488" bindchange="onRadiusChange" />
+
+    <text class="qx-label mt-16">防盗斜向水印</text>
+    <view class="row gap-12">
+      <input class="qx-input flex-1" placeholder="输入水印文字，如：仅限证件审核使用" value="{{watermarkText}}" bindinput="onWatermarkInput" />
+      <button class="qx-btn qx-btn-mint qx-btn-sm" bindtap="applyWatermark">应用</button>
+    </view>
+  </view>
+
+  <canvas type="2d" id="editCanvas" style="position:fixed;left:-9999px;top:-9999px;width:300px;height:300px;"></canvas>
+</view>

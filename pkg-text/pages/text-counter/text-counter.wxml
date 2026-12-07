@@ -1,0 +1,40 @@
+<view class="page-wrap">
+  <view class="qx-tabs">
+    <view class="qx-tab {{tab === 'counter' ? 'qx-tab-active' : ''}}" bindtap="setTab" data-val="counter">字数统计分析</view>
+    <view class="qx-tab {{tab === 'case' ? 'qx-tab-active' : ''}}" bindtap="setTab" data-val="case">大小写 / 命名转换</view>
+  </view>
+
+  <view class="qx-card">
+    <view class="row-between mb-12">
+      <text class="qx-label" style="margin:0;">输入或粘贴文本</text>
+      <view class="row gap-12">
+        <button class="qx-btn qx-btn-ghost qx-btn-sm" bindtap="paste">粘贴</button>
+        <button class="qx-btn qx-btn-danger qx-btn-sm" bindtap="clear">清空</button>
+      </view>
+    </view>
+    <textarea class="qx-textarea" value="{{text}}" bindinput="onInput" maxlength="-1" placeholder="输入或粘贴要分析/转换的文本..." />
+  </view>
+
+  <view wx:if="{{tab === 'counter'}}" class="qx-card">
+    <view class="qx-section-title"><text>实时统计结果</text></view>
+    <view class="stat-grid">
+      <view class="stat-box"><text class="stat-val">{{stats.wordCount}}</text><text class="stat-lbl">中英总词数</text></view>
+      <view class="stat-box"><text class="stat-val">{{stats.totalChars}}</text><text class="stat-lbl">总字符(含空)</text></view>
+      <view class="stat-box"><text class="stat-val">{{stats.noSpaceChars}}</text><text class="stat-lbl">字符(不含空)</text></view>
+      <view class="stat-box"><text class="stat-val">{{stats.cjk}}</text><text class="stat-lbl">中文/CJK</text></view>
+      <view class="stat-box"><text class="stat-val">{{stats.enWords}}</text><text class="stat-lbl">英文单词</text></view>
+      <view class="stat-box"><text class="stat-val">{{stats.bytes}}</text><text class="stat-lbl">UTF-8 字节</text></view>
+      <view class="stat-box"><text class="stat-val">{{stats.lines}}</text><text class="stat-lbl">行数</text></view>
+      <view class="stat-box"><text class="stat-val">{{stats.paragraphs}}</text><text class="stat-lbl">段落数</text></view>
+      <view class="stat-box"><text class="stat-val">{{stats.readTime}}</text><text class="stat-lbl">预计阅读</text></view>
+    </view>
+  </view>
+
+  <view wx:if="{{tab === 'case'}}" class="qx-card">
+    <view class="qx-section-title"><text>全格式一键转换（点击即复制）</text></view>
+    <view wx:for="{{cases}}" wx:key="key" class="case-row" bindtap="copyCase" data-val="{{item.value}}">
+      <view class="case-lbl">{{item.label}}</view>
+      <view class="case-val qx-code">{{item.value || '(空)'}}</view>
+    </view>
+  </view>
+</view>

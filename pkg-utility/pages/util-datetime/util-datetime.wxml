@@ -1,0 +1,72 @@
+<view class="page-wrap">
+  <view class="qx-tabs">
+    <view class="qx-tab {{tab === 'date' ? 'qx-tab-active' : ''}}" bindtap="setTab" data-val="date">日期间隔与时区</view>
+    <view class="qx-tab {{tab === 'focus' ? 'qx-tab-active' : ''}}" bindtap="setTab" data-val="focus">番茄钟 & 决定器</view>
+  </view>
+
+  <view wx:if="{{tab === 'date'}}">
+    <view class="qx-card">
+      <view class="row gap-16">
+        <view class="flex-1">
+          <text class="qx-label">开始日期</text>
+          <picker mode="date" value="{{startDate}}" bindchange="onStartDate">
+            <view class="qx-input">{{startDate}}</view>
+          </picker>
+        </view>
+        <view class="flex-1">
+          <text class="qx-label">结束日期</text>
+          <picker mode="date" value="{{endDate}}" bindchange="onEndDate">
+            <view class="qx-input">{{endDate}}</view>
+          </picker>
+        </view>
+      </view>
+      <view wx:if="{{diffInfo}}" class="stat-grid mt-16">
+        <view class="stat-box"><text class="stat-val">{{diffInfo.days}}</text><text class="stat-lbl">相距天数</text></view>
+        <view class="stat-box"><text class="stat-val">{{diffInfo.weeks}}</text><text class="stat-lbl">周数</text></view>
+        <view class="stat-box"><text class="stat-val">{{diffInfo.workdays}}</text><text class="stat-lbl">工作日(不含周末)</text></view>
+      </view>
+
+      <view class="row gap-12 mt-24">
+        <text class="qx-label" style="margin:0;">从开始日期推算 +/- 天数：</text>
+        <input class="qx-input qx-code" style="width:160rpx;" type="number" value="{{addDays}}" bindinput="onAddDays" />
+      </view>
+      <view class="qx-tag mt-16" style="background:#ccfbf1;color:#0f766e;">目标日期：{{addedDate}}</view>
+    </view>
+
+    <view class="qx-card">
+      <view class="qx-section-title"><text>世界主要城市时间</text></view>
+      <view wx:for="{{clocks}}" wx:key="name" class="clock-row">
+        <view>
+          <view style="font-weight:800;">{{item.name}}</view>
+          <view class="text-muted">{{item.tzLabel}} · {{item.date}}</view>
+        </view>
+        <view class="qx-code" style="font-size:34rpx;font-weight:900;">{{item.time}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{tab === 'focus'}}">
+    <view class="qx-card" style="text-align:center;">
+      <view class="qx-tabs" style="justify-content:center;">
+        <view class="qx-tab {{focusMinutes === 25 ? 'qx-tab-active' : ''}}" bindtap="setPresetMin" data-m="25">番茄 25分</view>
+        <view class="qx-tab {{focusMinutes === 15 ? 'qx-tab-active' : ''}}" bindtap="setPresetMin" data-m="15">冲刺 15分</view>
+        <view class="qx-tab {{focusMinutes === 5 ? 'qx-tab-active' : ''}}" bindtap="setPresetMin" data-m="5">短休 5分</view>
+      </view>
+      <view class="timer-display qx-code">{{remainText}}</view>
+      <button class="qx-btn {{running ? 'qx-btn-danger' : 'qx-btn-mint'}} qx-btn-block mt-16" bindtap="toggleFocus">
+        {{running ? '暂停计时' : '开始专注'}}
+      </button>
+    </view>
+
+    <view class="qx-card">
+      <view class="qx-section-title"><text>今天吃什么 / 随机抽签决定器</text></view>
+      <textarea class="qx-textarea" style="min-height:130rpx;" value="{{optionsInput}}" bindinput="onOptionsInput" />
+      <view class="row gap-16 mt-16">
+        <button class="qx-btn qx-btn-primary flex-1" bindtap="pickRandom">🎲 随机抽一个</button>
+        <button class="qx-btn flex-1" bindtap="flipCoin">🪙 抛硬币</button>
+      </view>
+      <view wx:if="{{pickedOption}}" class="decision-res mt-16">抽中：{{pickedOption}}</view>
+      <view wx:if="{{coinResult}}" class="decision-res mt-16">{{coinResult}}</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,45 @@
+<view class="cat-page">
+  <!-- 顶部横向可滚动分类胶囊栏（移动端单手浏览更宽敞） -->
+  <scroll-view scroll-x class="cat-pills-bar" enable-flex scroll-into-view="cat_{{activeCatId}}">
+    <view class="cat-pills-track">
+      <view
+        wx:for="{{categories}}"
+        wx:key="id"
+        id="cat_{{item.id}}"
+        class="cat-pill {{activeCatId === item.id ? 'cat-pill-active' : ''}}"
+        bindtap="onTapCategory"
+        data-id="{{item.id}}"
+      >
+        <text class="pill-ico">{{item.icon}}</text>
+        <text class="pill-txt">{{item.name}}</text>
+        <text class="pill-cnt">{{item.count}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="page-wrap" style="padding-top: 16rpx;">
+    <!-- 分类简介卡 -->
+    <view class="qx-card cat-head-card" wx:if="{{activeCat}}">
+      <view class="row gap-12">
+        <view class="cat-head-orb" style="background: {{activeCat.color}};">{{activeCat.icon}}</view>
+        <view class="flex-1">
+          <view class="cat-head-title">{{activeCat.name}}工具</view>
+          <view class="cat-head-desc">{{activeCat.desc}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 全宽工具卡片流 -->
+    <view wx:for="{{tools}}" wx:key="id" class="qx-card-sm tool-card mb-12" bindtap="openTool" data-id="{{item.id}}">
+      <view class="tool-ico" style="background: {{activeCat.color}};">{{item.icon}}</view>
+      <view class="flex-1">
+        <view class="row gap-12">
+          <view class="tool-title">{{item.name}}</view>
+          <text wx:if="{{item.note}}" class="tool-note">{{item.note}}</text>
+        </view>
+        <view class="tool-sub">{{item.shortDesc}}</view>
+      </view>
+      <view class="fav-star {{item.isFav ? 'fav-star-on' : ''}}" catchtap="toggleFav" data-id="{{item.id}}">{{item.isFav ? '★' : '☆'}}</view>
+    </view>
+  </view>
+</view>

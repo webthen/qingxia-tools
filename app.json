@@ -1,0 +1,79 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/categories/categories",
+    "pages/favorites/favorites"
+  ],
+  "subpackages": [
+    {
+      "root": "pkg-visual",
+      "name": "visual",
+      "pages": [
+        "pages/image-compress/image-compress",
+        "pages/image-editor/image-editor",
+        "pages/image-stitch/image-stitch",
+        "pages/image-inspect/image-inspect",
+        "pages/pdf-tools/pdf-tools",
+        "pages/social-tools/social-tools"
+      ]
+    },
+    {
+      "root": "pkg-text",
+      "name": "text",
+      "pages": [
+        "pages/text-counter/text-counter",
+        "pages/text-cleaner/text-cleaner",
+        "pages/text-diff/text-diff"
+      ]
+    },
+    {
+      "root": "pkg-utility",
+      "name": "utility",
+      "pages": [
+        "pages/util-qrcode/util-qrcode",
+        "pages/util-unit/util-unit",
+        "pages/util-datetime/util-datetime",
+        "pages/biz-calc/biz-calc",
+        "pages/biz-invoice/biz-invoice",
+        "pages/sec-password/sec-password",
+        "pages/sec-hash/sec-hash"
+      ]
+    }
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#f3f6fa",
+    "navigationBarTitleText": "轻匣工具箱",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f3f6fa"
+  },
+  "tabBar": {
+    "color": "#94a3b8",
+    "selectedColor": "#0d9488",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "assets/tabs/home.png",
+        "selectedIconPath": "assets/tabs/home-active.png"
+      },
+      {
+        "pagePath": "pages/categories/categories",
+        "text": "工具库",
+        "iconPath": "assets/tabs/grid.png",
+        "selectedIconPath": "assets/tabs/grid-active.png"
+      },
+      {
+        "pagePath": "pages/favorites/favorites",
+        "text": "我的常用",
+        "iconPath": "assets/tabs/star.png",
+        "selectedIconPath": "assets/tabs/star-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,7 @@
+.fancy-row {
+  background: var(--surface);
+  border: 1rpx solid #e2e8f0;
+  border-radius: 10rpx;
+  padding: 14rpx 16rpx;
+  margin-bottom: 12rpx;
+}

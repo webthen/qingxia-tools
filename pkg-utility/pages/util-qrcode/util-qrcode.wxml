@@ -1,0 +1,65 @@
+<view class="page-wrap">
+  <view class="qx-card">
+    <view class="row-between mb-12">
+      <text class="qx-section-title" style="margin:0;">生成类型</text>
+      <button class="qx-btn qx-btn-primary qx-btn-sm" bindtap="scanQr">📷 扫码识别</button>
+    </view>
+    <view class="qx-tabs">
+      <view class="qx-tab {{mode === 'text' ? 'qx-tab-active' : ''}}" bindtap="setMode" data-val="text">网址 / 文本</view>
+      <view class="qx-tab {{mode === 'wifi' ? 'qx-tab-active' : ''}}" bindtap="setMode" data-val="wifi">Wi-Fi 连网</view>
+      <view class="qx-tab {{mode === 'vcard' ? 'qx-tab-active' : ''}}" bindtap="setMode" data-val="vcard">电子名片</view>
+    </view>
+
+    <view wx:if="{{mode === 'text'}}">
+      <view class="row-between mb-12">
+        <text class="qx-label" style="margin:0;">内容</text>
+        <button class="qx-btn qx-btn-ghost qx-btn-sm" bindtap="pasteMain">粘贴</button>
+      </view>
+      <textarea class="qx-textarea qx-code" style="min-height:150rpx;" value="{{text}}" data-k="text" bindinput="onFieldInput" maxlength="-1" />
+    </view>
+
+    <view wx:if="{{mode === 'wifi'}}">
+      <text class="qx-label">Wi-Fi 名称 (SSID)</text>
+      <input class="qx-input mb-12" placeholder="输入 Wi-Fi 名称" value="{{wifiSsid}}" data-k="wifiSsid" bindinput="onFieldInput" />
+      <text class="qx-label">Wi-Fi 密码</text>
+      <input class="qx-input" placeholder="输入 Wi-Fi 密码" value="{{wifiPass}}" data-k="wifiPass" bindinput="onFieldInput" />
+    </view>
+
+    <view wx:if="{{mode === 'vcard'}}">
+      <text class="qx-label">姓名</text>
+      <input class="qx-input mb-12" placeholder="联系人姓名" value="{{vcName}}" data-k="vcName" bindinput="onFieldInput" />
+      <text class="qx-label">电话</text>
+      <input class="qx-input mb-12" placeholder="手机号" value="{{vcPhone}}" data-k="vcPhone" bindinput="onFieldInput" />
+      <text class="qx-label">公司 / 组织</text>
+      <input class="qx-input" placeholder="公司名称（可选）" value="{{vcOrg}}" data-k="vcOrg" bindinput="onFieldInput" />
+    </view>
+  </view>
+
+  <view class="qx-card" style="text-align:center;">
+    <view class="row-between mb-12">
+      <text class="qx-tag">{{qrInfo}}</text>
+      <view class="row gap-12">
+        <view class="qx-tab {{ecc === 'L' ? 'qx-tab-active' : ''}}" bindtap="setEcc" data-val="L">L</view>
+        <view class="qx-tab {{ecc === 'M' ? 'qx-tab-active' : ''}}" bindtap="setEcc" data-val="M">M</view>
+        <view class="qx-tab {{ecc === 'H' ? 'qx-tab-active' : ''}}" bindtap="setEcc" data-val="H">H</view>
+      </view>
+    </view>
+    <image wx:if="{{qrOutPath}}" src="{{qrOutPath}}" mode="aspectFit" class="qr-img" />
+    <view class="row-wrap mt-16" style="justify-content:center;">
+      <view class="qx-btn qx-btn-ghost qx-btn-sm" bindtap="setColorPreset" data-fg="#0f172a" data-bg="#ffffff">经典墨黑</view>
+      <view class="qx-btn qx-btn-ghost qx-btn-sm" bindtap="setColorPreset" data-fg="#0f766e" data-bg="#f0fdfa">青瓷翠绿</view>
+      <view class="qx-btn qx-btn-ghost qx-btn-sm" bindtap="setColorPreset" data-fg="#1e3a8a" data-bg="#eff6ff">深海靛蓝</view>
+    </view>
+    <button class="qx-btn qx-btn-mint qx-btn-block mt-16" bindtap="saveQr">保存二维码到相册</button>
+  </view>
+
+  <view class="qx-card" wx:if="{{scanResult}}">
+    <view class="row-between mb-12">
+      <text class="qx-section-title" style="margin:0;">扫码识别结果</text>
+      <button class="qx-btn qx-btn-sm" bindtap="copyScan">复制</button>
+    </view>
+    <view class="scan-box qx-code">{{scanResult}}</view>
+  </view>
+
+  <canvas type="2d" id="qrCanvas" style="position:fixed;left:-9999px;top:-9999px;width:300px;height:300px;"></canvas>
+</view>

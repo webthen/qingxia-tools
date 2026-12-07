@@ -1,0 +1,14 @@
+.item-card {
+  background: var(--surface);
+  border: 1rpx solid #e2e8f0;
+  border-radius: 10rpx;
+  padding: 14rpx;
+}
+
+.total-bar {
+  font-weight: 800;
+  padding: 14rpx;
+  background: var(--primary-tint);
+  border: 1rpx solid #e2e8f0;
+  border-radius: 10rpx;
+}
