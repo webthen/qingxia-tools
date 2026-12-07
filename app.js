@@ -3,12 +3,12 @@ const { getToolById } = require('./utils/tools');
 const FAVORITES_KEY = 'qingxia_favorites_v1';
 const RECENTS_KEY = 'qingxia_recents_v1';
 const DEFAULT_FAVORITES = [
-  'image-compress',
-  'image-stitch',
-  'images-to-pdf',
   'qr-generator',
   'text-redactor',
-  'amount-in-words'
+  'amount-in-words',
+  'mortgage-calculator',
+  'text-to-pdf',
+  'unit-converter'
 ];
 
 App({
@@ -25,13 +25,14 @@ App({
   loadUserState() {
     try {
       const fav = wx.getStorageSync(FAVORITES_KEY);
-      this.globalData.favorites = Array.isArray(fav) && fav.length > 0 ? fav : DEFAULT_FAVORITES.slice();
+      const validFav = Array.isArray(fav) ? fav.filter((id) => Boolean(getToolById(id))) : [];
+      this.globalData.favorites = validFav.length > 0 ? validFav : DEFAULT_FAVORITES.slice();
     } catch (e) {
       this.globalData.favorites = DEFAULT_FAVORITES.slice();
     }
     try {
       const rec = wx.getStorageSync(RECENTS_KEY);
-      this.globalData.recents = Array.isArray(rec) ? rec : [];
+      this.globalData.recents = Array.isArray(rec) ? rec.filter((id) => Boolean(getToolById(id))) : [];
     } catch (e) {
       this.globalData.recents = [];
     }

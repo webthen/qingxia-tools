@@ -9,10 +9,6 @@
       "root": "pkg-visual",
       "name": "visual",
       "pages": [
-        "pages/image-compress/image-compress",
-        "pages/image-editor/image-editor",
-        "pages/image-stitch/image-stitch",
-        "pages/image-inspect/image-inspect",
         "pages/pdf-tools/pdf-tools",
         "pages/social-tools/social-tools"
       ]

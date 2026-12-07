@@ -17,14 +17,4 @@
     </view>
     <button class="qx-btn qx-btn-mint qx-btn-block mt-16" bindtap="copyCaption">一键复制排版文案</button>
   </view>
-
-  <view class="qx-card">
-    <view class="row-between">
-      <view>
-        <view style="font-weight:800;">需要配图尺寸裁剪？</view>
-        <view class="text-muted">支持竖版 3:4、方形 1:1、横版 4:3、壁纸 9:16</view>
-      </view>
-      <button class="qx-btn qx-btn-primary qx-btn-sm" bindtap="goCrop">去裁剪 ›</button>
-    </view>
-  </view>
 </view>

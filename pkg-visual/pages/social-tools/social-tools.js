@@ -53,9 +53,5 @@ Page({
 
   copyCaption() {
     copyText(this.data.caption, '文案已复制');
-  },
-
-  goCrop() {
-    wx.navigateTo({ url: '/pkg-visual/pages/image-editor/image-editor?mode=crop' });
   }
 });

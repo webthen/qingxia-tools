@@ -4,58 +4,16 @@
  */
 
 const CATEGORIES = [
-  { id: 'images', name: '图片', icon: '🖼️', color: '#FEF3C7', desc: '压缩改体积、拼长图/九宫格、证件水印裁剪、去定位隐私' },
   { id: 'utilities', name: '实用', icon: '🧰', color: '#E0F2FE', desc: '二维码生成扫码、单位换算、日期倒数、番茄钟抽签' },
   { id: 'business', name: '商务', icon: '💼', color: '#CCFBF1', desc: '人民币大写、房贷月供、利润复利、电子收据报价单' },
-  { id: 'social', name: '文案', icon: '💬', color: '#FFEDD5', desc: '长文案空行排版、字数行数统计、标准配图尺寸裁剪' },
+  { id: 'social', name: '文案', icon: '💬', color: '#FFEDD5', desc: '长文案空行排版、#话题整理、实时字数与行数检查' },
   { id: 'text', name: '文本', icon: '📝', color: '#DCFCE7', desc: '手机号身份证脱敏、字数统计、清理提取、文本对比' },
-  { id: 'pdf', name: 'PDF', icon: '📄', color: '#FFE4E6', desc: '多图合成 PDF、长文本排版转多页 A4 PDF' },
+  { id: 'pdf', name: 'PDF', icon: '📄', color: '#FFE4E6', desc: '长文本自动排版转多页 A4 PDF 文档' },
   { id: 'security', name: '安全', icon: '🔐', color: '#E0E7FF', desc: '随机强密码、口令短语、数字 PIN 与强度自测' }
 ];
 
 const TOOLS = [
-  // 1. 图片
-  {
-    id: 'image-compress',
-    category: 'images',
-    name: '图片压缩与格式转换',
-    shortDesc: '调质量、缩尺寸、JPG/PNG 转换，轻松过大小限制',
-    icon: '🗜️',
-    hot: true,
-    route: '/pkg-visual/pages/image-compress/image-compress',
-    keywords: '压缩 图片大小 体积 jpg png 转换 缩放 证件照'
-  },
-  {
-    id: 'image-stitch',
-    category: 'images',
-    name: '长图拼接与九宫格',
-    shortDesc: '聊天截图纵向长图、横向拼接或九宫格拼图',
-    icon: '🧩',
-    hot: true,
-    route: '/pkg-visual/pages/image-stitch/image-stitch',
-    keywords: '拼接 长图 拼图 九宫格 聊天截图 横向 纵向'
-  },
-  {
-    id: 'image-editor',
-    category: 'images',
-    name: '图片水印 · 滤镜 · 旋转',
-    shortDesc: '证件加防盗斜水印、旋转翻转、圆角、黑白复古滤镜',
-    icon: '✨',
-    hot: true,
-    route: '/pkg-visual/pages/image-editor/image-editor',
-    keywords: '水印 证件 滤镜 灰度 复古 旋转 翻转 圆角 编辑'
-  },
-  {
-    id: 'image-inspect',
-    category: 'images',
-    name: '去照片定位隐私 & 取色',
-    shortDesc: '一键重绘去除 EXIF/GPS 位置隐私，支持像素吸管取色',
-    icon: '💉',
-    route: '/pkg-visual/pages/image-inspect/image-inspect',
-    keywords: 'exif 定位 隐私 清除 元数据 吸管 取色 分辨率'
-  },
-
-  // 2. 实用
+  // 1. 实用
   {
     id: 'qr-generator',
     category: 'utilities',
@@ -114,6 +72,7 @@ const TOOLS = [
     name: '房贷与月供计算器',
     shortDesc: '等额本息 / 等额本金月供、总利息一键对比',
     icon: '🏠',
+    hot: true,
     route: '/pkg-utility/pages/biz-calc/biz-calc',
     params: { tab: 'mortgage' },
     keywords: '房贷 贷款 月供 等额本息 等额本金 利息'
@@ -138,7 +97,7 @@ const TOOLS = [
     keywords: '清单 报价 报销 账单 备忘'
   },
 
-  // 4. 文案与配图
+  // 3. 文案排版
   {
     id: 'caption-formatter',
     category: 'social',
@@ -148,16 +107,6 @@ const TOOLS = [
     hot: true,
     route: '/pkg-visual/pages/social-tools/social-tools',
     keywords: '文案 排版 长文 空行 话题 字数'
-  },
-  {
-    id: 'social-crop',
-    category: 'social',
-    name: '配图标准比例裁剪',
-    shortDesc: '一键裁出竖版 3:4、方形 1:1、横版 4:3、壁纸 9:16',
-    icon: '✂️',
-    route: '/pkg-visual/pages/image-editor/image-editor',
-    params: { mode: 'crop' },
-    keywords: '裁剪 尺寸 比例 竖版 方形 头像 壁纸 封面'
   },
 
   // 5. 文本
@@ -202,26 +151,15 @@ const TOOLS = [
     keywords: '对比 差异 文本比较 合同 diff'
   },
 
-  // 6. PDF
-  {
-    id: 'images-to-pdf',
-    category: 'pdf',
-    name: '多图合成 PDF',
-    shortDesc: '拍照/相册选多图排序，纯本地一键合成标准 PDF',
-    icon: '📑',
-    hot: true,
-    route: '/pkg-visual/pages/pdf-tools/pdf-tools',
-    params: { tab: 'img2pdf' },
-    keywords: '图片转pdf 合成 扫描件 发票 作业 合同 pdf'
-  },
+  // 5. PDF
   {
     id: 'text-to-pdf',
     category: 'pdf',
     name: '文本转多页 PDF',
     shortDesc: '输入或粘贴长文，自动分页排版生成 A4 PDF',
     icon: '📃',
+    hot: true,
     route: '/pkg-visual/pages/pdf-tools/pdf-tools',
-    params: { tab: 'txt2doc' },
     keywords: '文本转pdf 长文 排版 文档 pdf'
   },
 

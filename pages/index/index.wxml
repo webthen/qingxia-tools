@@ -20,7 +20,7 @@
       <text class="search-ico">🔍</text>
       <input
         class="search-inp"
-        placeholder="搜功能：压缩 / 拼图 / PDF / 二维码 / 脱敏 / 房贷"
+        placeholder="搜功能：二维码 / 脱敏 / 房贷 / PDF / 单位"
         placeholder-style="color:#94a3b8;"
         value="{{query}}"
         bindinput="onSearchInput"
@@ -60,7 +60,7 @@
       <text class="text-muted" bindtap="clearSearch">返回首页</text>
     </view>
     <view wx:if="{{searchResults.length === 0}}" class="qx-card empty-box">
-      <text>未找到匹配 “{{query}}” 的工具，试试“图片”“PDF”“脱敏”“房贷”</text>
+      <text>未找到匹配 “{{query}}” 的工具，试试“二维码”“PDF”“脱敏”“房贷”</text>
     </view>
     <view wx:for="{{searchResults}}" wx:key="id" class="qx-card-sm tool-row mb-12" bindtap="openTool" data-id="{{item.id}}">
       <view class="tool-badge">{{item.icon}}</view>
@@ -90,7 +90,7 @@
       </scroll-view>
     </view>
 
-    <!-- 7 大高频场景分类 + 全部入口 (4x2 均衡 Bento 卡片) -->
+    <!-- 高频场景分类 + 全部入口 -->
     <view class="qx-section-title">
       <text>高频功能分类</text>
       <text class="text-muted" bindtap="goCategories">全部分类 ›</text>

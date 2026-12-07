@@ -5,7 +5,7 @@ const app = getApp();
 Page({
   data: {
     categories: [],
-    activeCatId: 'images',
+    activeCatId: 'utilities',
     activeCat: null,
     tools: []
   },
@@ -16,7 +16,7 @@ Page({
       count: getToolsByCategory(c.id).length
     }));
     this.setData({ categories: cats });
-    this.selectCategory('images');
+    this.selectCategory('utilities');
   },
 
   onShow() {
